@@ -61,7 +61,7 @@ button{cursor:pointer}
 .results .g{font-size:12px;font-weight:600;color:var(--muted);padding:8px 10px 4px;cursor:default;background:none!important}
 .results .nc{cursor:default;color:var(--muted);font-size:13px}.results .nc:hover{background:none}
 .results mark{background:none;color:inherit;font-weight:700}
-.crest{flex:none;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--cb,var(--surface-2));border:1px solid color-mix(in srgb,var(--text) 35%,transparent);color:var(--cf,var(--text));font:700 11px var(--head);width:28px;height:28px;letter-spacing:.02em}
+.crest{position:relative;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--cb,var(--surface-2));border:1px solid color-mix(in srgb,var(--text) 35%,transparent);color:var(--cf,var(--text));font:700 11px var(--head);width:28px;height:28px;letter-spacing:.02em}
 .crest.l{width:56px;height:56px;border-radius:14px;font-size:18px}
 .crest.m{width:40px;height:40px;font-size:14px}
 
@@ -141,7 +141,7 @@ select{height:44px;background:var(--surface);border:1px solid var(--border);bord
 .card.cmp{box-shadow:inset 2px 0 0 var(--accent)}
 .c1{display:flex;align-items:center;gap:14px}
 .rank{width:22px;color:var(--muted);font-size:13px;font-weight:600;flex:none}
-.av{width:48px;height:48px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:var(--muted);flex:none}
+.av{position:relative;overflow:hidden;width:48px;height:48px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:var(--muted);flex:none}
 .pname{background:none;border:0;padding:0;font-size:16px;font-weight:600;text-align:left;color:var(--text)}
 .pname:hover{color:var(--info)}
 .money{text-align:right;font-size:13px;color:var(--muted);flex:none}
@@ -237,6 +237,8 @@ table.cmp th[scope=row]{color:var(--muted);font-weight:500;font-size:13px}
 .prof{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.prof div{min-width:0}.prof dt{font-size:12px;color:var(--muted)}.prof dd{margin:2px 0 0;font-size:14px;font-weight:500}
 .moves{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px}.moves li{display:flex;gap:10px;align-items:baseline}.moves li span:nth-child(2){flex:1}
 @media(max-width:400px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.prof{grid-template-columns:1fr}}
+.av .pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;opacity:0;transition:opacity .3s}.av.img .pi{opacity:1}.av.img{background:var(--surface-2)}
+.crest .ci{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;opacity:0;transition:opacity .3s}.crest.img{background:#fff;color:transparent;border-color:var(--border)}.crest.img .ci{opacity:1}
 /* motion */
 @media(prefers-reduced-motion:no-preference){
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -353,7 +355,9 @@ function crestColors(c){
   return [bg,fg||(lum(bg)>.6?'#111':'#fff')];
 }
 const crestTxt=c=>(c.tla||initials(c.name)).slice(0,3).toUpperCase();
-const crest=(c,cls='')=>{const k=crestColors(c);return `<span class="crest ${cls}" aria-hidden="true"${k?` style="--cb:${k[0]};--cf:${k[1]}"`:''}>${esc(crestTxt(c))}</span>`};
+const IMG=(u,cls)=>u&&/^https:\/\//.test(u)?`<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('img')" onerror="this.remove()">`:'';
+const crest=(c,cls='')=>{const k=crestColors(c);return `<span class="crest ${cls}" aria-hidden="true"${k?` style="--cb:${k[0]};--cf:${k[1]}"`:''}>${esc(crestTxt(c))}${IMG(c.crest,'ci')}</span>`};
+const avatar=(p,tag='div',style='')=>`<${tag} class="av"${style?` style="${style}"`:''} aria-hidden="true">${esc(initials(p.name))}${IMG(p.imageUrl,'pi')}</${tag}>`;
 const pinIcon=on=>`<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 const styleTags=c=>c.style?Object.entries(c.style).filter(([,v])=>v>=.6).sort((a,b)=>b[1]-a[1]).map(([k])=>STYLE_TAG[k]):[];
 const topNeed=c=>Object.entries(c.needs).sort((a,b)=>b[1]-a[1])[0];
@@ -411,7 +415,7 @@ function bindSearch(root){
       html=`<li class="g" role="presentation">${rec.length?'Recent clubs':'Popular clubs'}</li>`+pop.map(clubRow).join('');
     } else {
       if(res.cl.length)html+=`<li class="g" role="presentation">Clubs</li>`+res.cl.map(clubRow).join('');
-      if(res.pl.length)html+=`<li class="g" role="presentation">Players</li>`+res.pl.map(p=>opt({player:p.id},`<span class="av" style="width:28px;height:28px;font-size:11px" aria-hidden="true">${esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><br><span class="mut" style="font-size:13px">${esc(POS_NAME[p.position])} · ${esc(p.club)} · ${money(p.marketValue)}</span></span>`)).join('');
+      if(res.pl.length)html+=`<li class="g" role="presentation">Players</li>`+res.pl.map(p=>opt({player:p.id},`${avatar(p,'span','width:28px;height:28px;font-size:11px')}<span><b>${esc(p.name)}</b><br><span class="mut" style="font-size:13px">${esc(POS_NAME[p.position])} · ${esc(p.club)} · ${money(p.marketValue)}</span></span>`)).join('');
       if(!items.length)html=`<li class="nc" role="presentation">Nothing matches “${esc(input.value)}”. Try a club, a nickname like Spurs or BVB, or a player. Clubs outside the top 7 leagues aren't covered yet.</li>`;
     }
     list.innerHTML=html;idx=items.length?0:-1;list.hidden=false;input.setAttribute('aria-expanded','true');hl();
@@ -564,7 +568,7 @@ function card(r,i){
   return `<article class="card${on?' cmp':''}">
     <div class="c1">
       <span class="rank tn">${i+1}</span>
-      <div class="av" aria-hidden="true">${esc(initials(p.name))}</div>
+      ${avatar(p,'div','')}
       <div class="idn" style="flex:1">
         <button class="pname" data-open="${esc(p.id)}">${esc(p.name)}</button>
         <div class="note">${esc(r.fitPositionName)}${r.secondaryFit?` (natural ${esc(POS_NAME[p.position].toLowerCase())})`:''} · ${r.age??'?'} · ${esc(p.nationality||'')} · ${esc(p.club)}</div>
@@ -649,12 +653,12 @@ function renderDrawer(){
   return `<div class="scrim" data-act="close"></div>
   <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dn">
     <div class="dtop"><span class="over">Fit for ${esc(c.name)}</span><button class="x" data-act="close" aria-label="Close">${X}</button></div>
-    <div class="dh">${ring(r,96)}<div><div class="nm" id="dn">${esc(p.name)}</div><div class="note">${esc(r.fitPositionName)} · ${r.age??'?'} · ${esc(p.nationality||'')} · ${esc(p.club)}</div><div style="font-weight:600;font-size:13px">${esc(r.label)}</div></div></div>
+    <div class="dh">${ring(r,96)}<div>${avatar(p,'div','width:56px;height:56px;margin-bottom:8px')}<div class="nm" id="dn">${esc(p.name)}</div><div class="note">${esc(r.fitPositionName)} · ${r.age??'?'} · ${esc(p.nationality||'')} · ${esc(p.club)}</div><div style="font-weight:600;font-size:13px">${esc(r.label)}</div></div></div>
     <p style="margin:0;font-size:14px;line-height:21px">${esc(verdict)}</p>
     <div class="parts">${PART.map(x=>{const v=r.breakdown[x.k]||0;return `<div class="part"><div class="t"><b>${esc(x.name)} <span class="mut" style="font-weight:400">· ${x.w}%</span></b><span class="tn mut">${Math.round(v)} / 100</span></div><div class="b"><i style="width:${v}%;background:${x.color}"></i></div><p>${esc(evidence(c,r,x.k))}</p></div>`}).join('')}
       ${r.capped?`<p class="note" style="margin:0">Score capped at ${Math.round(r.score)} (it would be ${Math.round(r.uncappedScore)}) because ${r.capped==='noNeed'?'the club has no need at this position':r.capped==='overBudget'?'the fee is far beyond the budget':'he joined his club in the last year'}.</p>`:''}</div>
     <div>${statsGrid(p)}</div>
-    ${alts.length?`<div><div class="over" style="margin-bottom:8px">Alternatives</div><div class="alts">${alts.map(([a,k])=>`<button class="alt" data-open="${esc(a.playerId)}"><div class="av" style="width:36px;height:36px" aria-hidden="true">${esc(initials(a.player.name))}</div><span style="flex:1"><span class="k">${k}</span><br><b>${esc(a.player.name)}</b> <span class="note">${a.age??'?'} · ${money(a.estimatedFee)}</span></span>${ring(a,44)}</button>`).join('')}</div></div>`:''}
+    ${alts.length?`<div><div class="over" style="margin-bottom:8px">Alternatives</div><div class="alts">${alts.map(([a,k])=>`<button class="alt" data-open="${esc(a.playerId)}">${avatar(a.player,'div','width:36px;height:36px')}<span style="flex:1"><span class="k">${k}</span><br><b>${esc(a.player.name)}</b> <span class="note">${a.age??'?'} · ${money(a.estimatedFee)}</span></span>${ring(a,44)}</button>`).join('')}</div></div>`:''}
     <div><div class="over" style="margin-bottom:8px">Best clubs for him</div>${clubList(bestClubs,p.id)}</div>
     <div class="dact">
       <button class="btn pri" data-cmp-btn="${esc(p.id)}"${full?' disabled title="You can compare up to 3 players"':''}>${on?'Remove from compare':'Add to compare'}</button>
@@ -670,7 +674,7 @@ function renderSolo(){
   return `<div class="scrim" data-act="close"></div>
   <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="sn">
     <div class="dtop"><span class="over">Player</span><button class="x" data-act="close" aria-label="Close">${X}</button></div>
-    <div class="dh"><div class="av" style="width:64px;height:64px;font-size:20px" aria-hidden="true">${esc(initials(p.name))}</div><div><div class="nm" id="sn">${esc(p.name)}</div><div class="note">${esc(POS_NAME[p.position])} · ${p.age??'?'} · ${esc(p.nationality||'')} · ${esc(p.club)}</div></div></div>
+    <div class="dh">${avatar(p,'div','width:64px;height:64px;font-size:20px')}<div><div class="nm" id="sn">${esc(p.name)}</div><div class="note">${esc(POS_NAME[p.position])} · ${p.age??'?'} · ${esc(p.nationality||'')} · ${esc(p.club)}</div></div></div>
     <div><div class="over" style="margin-bottom:8px">Best clubs for him</div>${rs.length?clubList(rs,p.id):'<p class="note">Not enough data to score him.</p>'}<p class="note">Pick a club to see his full fit breakdown there.</p></div>
     <div>${statsGrid(p)}</div>
   </aside>`;
@@ -722,7 +726,7 @@ function renderMethod(){
 function renderTray(){
   const pins=[...S.pins].map(id=>playerById[id]).filter(Boolean);
   const names=S.cmp.map(id=>playerById[id]?.name.split(' ').slice(-1)[0]);
-  tray.innerHTML=`${S.trayOpen&&pins.length?`<div class="tlist"><div class="wrap"><ul>${pins.map(p=>{const r=S.club&&p.clubId!==S.club.id?resultFor(S.club,p.id):null;return `<li><div class="av" style="width:32px;height:32px;font-size:12px" aria-hidden="true">${esc(initials(p.name))}</div><span class="grow"><b>${esc(p.name)}</b> <span class="note">${esc(POS_NAME[p.position])} · ${esc(p.club)}</span></span>${r?`<span class="tn" style="font-weight:600">${Math.round(r.score)} fit</span><button class="tbtn" data-open="${esc(p.id)}">Open</button>`:''}<button class="tbtn" data-pin="${esc(p.id)}" aria-label="Unpin ${esc(p.name)}">Remove</button></li>`}).join('')}</ul></div></div>`:''}
+  tray.innerHTML=`${S.trayOpen&&pins.length?`<div class="tlist"><div class="wrap"><ul>${pins.map(p=>{const r=S.club&&p.clubId!==S.club.id?resultFor(S.club,p.id):null;return `<li>${avatar(p,'div','width:32px;height:32px;font-size:12px')}<span class="grow"><b>${esc(p.name)}</b> <span class="note">${esc(POS_NAME[p.position])} · ${esc(p.club)}</span></span>${r?`<span class="tn" style="font-weight:600">${Math.round(r.score)} fit</span><button class="tbtn" data-open="${esc(p.id)}">Open</button>`:''}<button class="tbtn" data-pin="${esc(p.id)}" aria-label="Unpin ${esc(p.name)}">Remove</button></li>`}).join('')}</ul></div></div>`:''}
   <div class="wrap">
     <button class="tbtn" data-act="tray" aria-expanded="${S.trayOpen}" style="height:40px">${pinIcon(pins.length>0)} Shortlist (${pins.length})</button>
     <span class="sum">${S.cmp.length?`Comparing ${esc(names.join(', '))}${S.cmp.length<2?' (pick one more)':''}`:pins.length?'':'<span class="mut">Pin players to keep a shortlist across clubs.</span>'}</span>
