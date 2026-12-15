@@ -253,8 +253,21 @@ table.cmp th[scope=row]{color:var(--muted);font-weight:500;font-size:13px}
 a.tbtn{color:var(--text)}a.tbtn,a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .hl svg{flex:none}
 @media(max-width:639px){.track{grid-auto-columns:84%}.sarrows{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:40px}
+@media(min-width:1100px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.net{position:relative;height:440px;width:100%;max-width:460px;justify-self:end}
+@media(max-width:1099px){.net{display:none}}
+.net svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ne{stroke:var(--border);stroke-width:1.4;fill:none;vector-effect:non-scaling-stroke}
+.np{fill:var(--accent)}
+.nn{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;border-radius:12px;cursor:pointer}
+.nn .crest{box-shadow:0 6px 18px rgba(0,0,0,.08)}.nn .crest:not(.m){width:32px;height:32px;font-size:11px}
+.nc{position:absolute;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:var(--accent);color:var(--on);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 12%,transparent)}
 /* motion */
 @media(prefers-reduced-motion:no-preference){
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}@keyframes halo{0%,100%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 12%,transparent)}50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--accent) 4%,transparent)}}
+.nn{animation:bob 4s ease-in-out infinite;animation-delay:var(--d)}.nn:hover .crest{transform:scale(1.15)}.nn .crest{transition:transform .2s}.nc{animation:halo 3s ease-in-out infinite}
+.ne{stroke-dasharray:4 6;animation:flow 6s linear infinite}@keyframes flow{to{stroke-dashoffset:-100}}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
@@ -422,6 +435,21 @@ function underrated(){
   for(const x of r){const g=x.p.position;if((cnt[g]||0)>=2)continue;cnt[g]=(cnt[g]||0)+1;out.push(x);if(out.length===12)break}
   return UNDER=out;
 }
+function renderNet(){
+  const per={},pick=[];
+  for(const c of [...clubs].sort((a,b)=>b.squadValue-a.squadValue)){if((per[c.league]||0)>=2)continue;per[c.league]=(per[c.league]||0)+1;pick.push(c);if(pick.length===12)break}
+  const P=[[50,8],[83,20],[95,50],[83,80],[50,92],[17,80],[5,50],[17,20],[66,34],[68,66],[33,66],[32,34]];
+  const C=[50,50];
+  const E=[];for(let i=0;i<8;i++){E.push([i,(i+1)%8])}
+  [[8,0],[8,1],[8,2],[9,2],[9,3],[9,4],[10,4],[10,5],[10,6],[11,6],[11,7],[11,0],[8,9],[9,10],[10,11],[11,8]].forEach(e=>E.push(e));
+  const pt=i=>i<0?C:P[i];
+  const line=(a,b,k)=>{const A=pt(a),B=pt(b);return `<path id="ne${k}" class="ne" d="M${A[0]*4.6} ${A[1]*4.4}L${B[0]*4.6} ${B[1]*4.4}"/>`};
+  const all=[...E,...[8,9,10,11].map(i=>[-1,i])];
+  const pulses=RM.matches?'':all.filter((_,k)=>k%3===0).map((e,j)=>`<circle r="3" class="np" visibility="hidden"><set attributeName="visibility" to="visible" begin="${(j*0.45).toFixed(2)}s"/><animateMotion dur="${3+(j%4)*0.8}s" begin="${(j*0.45).toFixed(2)}s" repeatCount="indefinite" ${j%2?'keyPoints="1;0" keyTimes="0;1"':''}><mpath href="#ne${all.indexOf(e)}"/></animateMotion></circle>`).join('');
+  return `<div class="net" aria-hidden="true"><svg viewBox="0 0 460 440" preserveAspectRatio="none">${all.map((e,k)=>line(e[0],e[1],k)).join('')}${pulses}</svg>
+    ${pick.map((c,i)=>`<button class="nn" tabindex="-1" data-club="${esc(c.id)}" title="${esc(c.name)}" style="left:${P[i][0]}%;top:${P[i][1]}%;--d:${(i*0.37%3).toFixed(2)}s">${crest(c,i<8?'m':'')}</button>`).join('')}
+    <div class="nc" style="left:50%;top:50%"><svg width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`;
+}
 function renderSliders(){
   const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
   const rs=risingStars().map(x=>({p:x.p,line:starLine(x),head:`▲ ${money(x.rise)}`,sub:`${money(x.a.value)} → ${money(x.b.value)} since ${esc(MON(x.a.date))}`}));
@@ -545,14 +573,14 @@ addEventListener('hashchange',route);
 /* ---------- views ---------- */
 function renderHome(){
   const list=clubs.filter(c=>c.league===S.tab).sort((a,b)=>a.valueRank-b.valueRank);
-  app.innerHTML=`<section class="hero">
+  app.innerHTML=`<section class="hero"><div class="hcopy">
       <h1>Find the players who fit your club.</h1>
       <p>Pick a club to see where its ${esc(meta.seasonLabel)} squad is short, then get ranked transfer targets with a fit score out of 100 and the reasons behind it. ${clubs.length} clubs across ${meta.leagues.length} leagues.</p>
       <div class="search big" id="heroSearch">
         <label class="box"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" style="stroke:var(--muted)" stroke-width="2"/><path d="M20 20l-4-4" style="stroke:var(--muted)" stroke-width="2" stroke-linecap="round"/></svg>
         <span class="sr">Search a club or player</span><input type="search" id="heroInput" placeholder="Search a club or player, e.g. Arsenal" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="heroRes"></label>
         <ul class="results" id="heroRes" role="listbox" hidden></ul>
-      </div>
+      </div></div>${matchMedia('(min-width:1100px)').matches?renderNet():''}
     </section>
     ${renderSliders()}
     <section aria-labelledby="pop">
