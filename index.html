@@ -397,18 +397,39 @@ function starLine(x){
   const out=gk?(ls.cleanSheets!=null?pl(ls.cleanSheets,'clean sheet'):pl(ls.apps,'appearance')):ga?`${pl(ls.goals||0,'goal')} and ${pl(ls.assists||0,'assist')}`:`${pl(ls.apps,'appearance')}`;
   return `${pos} who played ${ls.minutes.toLocaleString()} minutes in ${esc(ls.season)}, with ${out}.`;
 }
-function renderStars(){
-  const st=risingStars();if(!st.length)return '';
-  return `<section class="stars" aria-labelledby="rs">
-    <div class="shd"><div><h2 id="rs">Rising stars</h2><p class="mut">Players aged 21 or under whose market value jumped most in the latest update, with at least 900 minutes last season.</p></div>
-    <div class="sarrows"><button class="x" data-slide="-1" aria-label="Previous">‹</button><button class="x" data-slide="1" aria-label="Next">›</button></div></div>
-    <div class="track" id="track" tabindex="0" aria-label="Rising stars, scroll sideways">${st.map((x,i)=>{const p=x.p,c=clubById[p.clubId];return `<article class="star" aria-label="${esc(p.name)}">
+function slider(id,title,desc,items){
+  if(!items.length)return '';
+  return `<section class="stars" aria-labelledby="${id}h">
+    <div class="shd"><div><h2 id="${id}h">${title}</h2><p class="mut">${desc}</p></div>
+    <div class="sarrows"><button class="x" data-slide="-1" data-track="${id}" aria-label="Previous">‹</button><button class="x" data-slide="1" data-track="${id}" aria-label="Next">›</button></div></div>
+    <div class="track" id="${id}" tabindex="0" aria-label="${title}, scroll sideways">${items.map((x,i)=>{const p=x.p,c=clubById[p.clubId];return `<article class="star" aria-label="${esc(p.name)}">
       <div class="stop">${avatar(p,'div','width:64px;height:64px;font-size:18px')}<div style="min-width:0"><span class="rank tn">#${i+1}</span><b class="snm">${esc(p.name)}</b><span class="note">${p.age} · ${c?crest(c,'s'):''} ${esc(p.club)}</span></div></div>
-      <p class="sline">${starLine(x)}</p>
-      <div class="rise"><span class="up tn">▲ ${money(x.rise)}</span><span class="note">${money(x.a.value)} → ${money(x.b.value)} since ${esc(MON(x.a.date))}</span></div>
+      <p class="sline">${x.line}</p>
+      <div class="rise"><span class="up tn">${x.head}</span><span class="note">${x.sub}</span></div>
       <div class="sact"><button class="tbtn" data-solo="${esc(p.id)}">Best clubs for him</button>${hlLink(p)}</div>
     </article>`}).join('')}</div>
   </section>`;
+}
+let UNDER=null;
+function underrated(){
+  if(UNDER)return UNDER;
+  const r=[];
+  for(const p of players){const ls=p.lastSeason;
+    if(!(p.marketValue>0&&p.marketValue<=25&&p.rating!=null&&ls&&ls.minutes>=1500&&p.age>=19&&p.age<=28))continue;
+    const ga=((ls.goals||0)+(ls.assists||0))/ls.minutes*90,def=p.position==='GK'||p.position==='CB';
+    r.push({p,ga,def,s:(p.rating-(57.5+5.47*Math.log(p.marketValue)))+(def?0:ga*4)+(ls.leagueMinutesShare||0)*2});}
+  r.sort((a,b)=>b.s-a.s);const cnt={},out=[];
+  for(const x of r){const g=x.p.position;if((cnt[g]||0)>=2)continue;cnt[g]=(cnt[g]||0)+1;out.push(x);if(out.length===12)break}
+  return UNDER=out;
+}
+function renderSliders(){
+  const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+  const rs=risingStars().map(x=>({p:x.p,line:starLine(x),head:`▲ ${money(x.rise)}`,sub:`${money(x.a.value)} → ${money(x.b.value)} since ${esc(MON(x.a.date))}`}));
+  const un=underrated().map(x=>{const p=x.p,ls=p.lastSeason,pos=p.detailedPosition||POS_NAME[p.position];
+    return {p,line:`${esc(pos)} at ${esc(p.club)}: ${pl(ls.apps,'appearance')}, ${ls.minutes.toLocaleString()} minutes${x.def?'':`, ${pl(ls.goals||0,'goal')} and ${pl(ls.assists||0,'assist')}`} in ${esc(ls.season)}.`,
+      head:x.def?`Rated ${Math.round(p.rating)}`:`${x.ga.toFixed(2)} goals + assists per 90`,sub:`Valued at only ${money(p.marketValue)}${x.def?'':`, rated ${Math.round(p.rating)}`}`}});
+  return slider('track','Rising stars','Players aged 21 or under whose market value jumped most in the latest update, with at least 900 minutes last season.',rs)+
+    slider('track2','Underrated ballers','Players aged 28 or under, valued at €25m or less, who rate and produce well above what their price suggests. At least 1,500 minutes last season.',un);
 }
 const avatar=(p,tag='div',style='')=>`<${tag} class="av"${style?` style="${style}"`:''} aria-hidden="true">${esc(initials(p.name))}${IMG(p.imageUrl,'pi')}</${tag}>`;
 const pinIcon=on=>`<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
@@ -533,7 +554,7 @@ function renderHome(){
         <ul class="results" id="heroRes" role="listbox" hidden></ul>
       </div>
     </section>
-    ${renderStars()}
+    ${renderSliders()}
     <section aria-labelledby="pop">
       <h2 id="pop" style="margin-bottom:12px">Clubs by league</h2>
       <div class="tabs" role="group" aria-label="League">${meta.leagues.map(t=>`<button data-tab="${esc(t)}" aria-pressed="${t===S.tab}">${lgLogo(t)}${esc(t)}</button>`).join('')}</div>
@@ -791,9 +812,10 @@ function renderTray(){
   </div>`;
 }
 let starsPause=0;
-setInterval(()=>{const tr=document.getElementById('track');if(!tr||RM.matches||document.hidden||layer.innerHTML||Date.now()<starsPause||tr.matches(':hover,:focus-within'))return;
+setInterval(()=>{if(RM.matches||document.hidden||layer.innerHTML||Date.now()<starsPause)return;
+  document.querySelectorAll('.track').forEach(tr=>{if(tr.matches(':hover,:focus-within'))return;
   const card=tr.querySelector('.star');if(!card)return;const step=card.offsetWidth+16;
-  if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)tr.scrollTo({left:0,behavior:'smooth'});else tr.scrollBy({left:step,behavior:'smooth'})},5000);
+  if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)tr.scrollTo({left:0,behavior:'smooth'});else tr.scrollBy({left:step,behavior:'smooth'})})},5000);
 let QUIET=false;const RM=matchMedia('(prefers-reduced-motion: reduce)');
 function enter(el){if(!el||RM.matches)return;['.track>.star','.tiles>.tile','.list>.card','.needs>.need','.pitch>.dot','.method>.mrow','.drawer>*','.sgrid>div'].forEach(sel=>{let i=0;el.querySelectorAll(sel).forEach(n=>n.style.setProperty('--i',Math.min(i++,12)))});
   el.removeAttribute('data-enter');void el.offsetWidth;el.setAttribute('data-enter','');clearTimeout(el._t);el._t=setTimeout(()=>el.removeAttribute('data-enter'),2400)}
@@ -821,7 +843,7 @@ function refresh(){if(S.view==='club')renderClub();renderLayer();renderTray()}
 document.addEventListener('click',e=>{
   const t=e.target;
   const club=t.closest('[data-club]');if(club&&club.tagName==='BUTTON'){go(club.dataset.club);return}
-  const sl=t.closest('[data-slide]');if(sl){const tr=$('#track');tr&&tr.scrollBy({left:+sl.dataset.slide*(tr.querySelector('.star').offsetWidth+16),behavior:RM.matches?'auto':'smooth'});starsPause=Date.now()+15000;return}
+  const sl=t.closest('[data-slide]');if(sl){const tr=document.getElementById(sl.dataset.track);tr&&tr.scrollBy({left:+sl.dataset.slide*(tr.querySelector('.star').offsetWidth+16),behavior:RM.matches?'auto':'smooth'});starsPause=Date.now()+15000;return}
   const so=t.closest('[data-solo]');if(so){lastFocus=so;go('player-'+so.dataset.solo);return}
   const tab=t.closest('[data-tab]');if(tab){S.tab=tab.dataset.tab;renderHome();enter($('.tiles',app));return}
   const grp=t.closest('[data-grp]');if(grp){S.f.grp=grp.dataset.grp;S.f.pos=null;S.shown=SHOW;renderClub();enterList();return}
