@@ -57,6 +57,7 @@ const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ø
 const tokens = s => norm(s).split(/\s+/).filter(t => t.length > 1);
 const slug = s => norm(s).replace(/\s+/g, '-');
 const round1 = x => Math.round(x * 10) / 10;
+const round2 = x => Math.round(x * 100) / 100;
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const ageOn = (dob, when) => {
   const d = new Date(dob); let a = when.getFullYear() - d.getFullYear();
@@ -124,7 +125,7 @@ async function loadFootballData() {
 
 async function loadTransfermarkt() {
   const files = {};
-  for (const t of ['players', 'clubs', 'transfers', 'appearances']) {
+  for (const t of ['players', 'clubs', 'transfers', 'appearances', 'games', 'player_valuations']) {
     files[t] = await fetchCached(`${TM_BASE}/${t}.csv.gz`, `tm-${t}.csv.gz`, 24 * 7);
   }
   const players = new Map(); const byDob = new Map();
@@ -136,6 +137,7 @@ async function loadTransfermarkt() {
       subPosition: r.sub_position, foot: r.foot, height: Number(r.height_in_cm) || null,
       contract: (r.contract_expiration_date || '').slice(0, 10) || null,
       value: r.market_value_in_eur ? Number(r.market_value_in_eur) / 1e6 : null,
+      peak: r.highest_market_value_in_eur ? Number(r.highest_market_value_in_eur) / 1e6 : null,
       tmClubId: r.current_club_id, tmClubName: r.current_club_name, caps: Number(r.international_caps) || 0,
       image: r.image_url, url: r.url
     };
@@ -144,27 +146,81 @@ async function loadTransfermarkt() {
   });
   const clubs = new Map();
   await readCsvGz(files.clubs, r => clubs.set(r.club_id, { name: r.name, coach: r.coach_name }));
-  // Latest move into each player's current club.
-  const joined = new Map();
+
+  // Transfers: the latest move into the current club, and the last 3 moves of any kind.
+  const joined = new Map(); const moves = new Map();
   await readCsvGz(files.transfers, r => {
-    const p = players.get(r.player_id); if (!p || r.to_club_id !== p.tmClubId) return;
-    if (new Date(r.transfer_date) > TODAY) return;
+    const p = players.get(r.player_id); if (!p) return;
+    if (!r.transfer_date || new Date(r.transfer_date) > TODAY) return;
+    const date = r.transfer_date.slice(0, 10);
+    const fee = r.transfer_fee === '' ? null : round2(Number(r.transfer_fee) / 1e6);
+    // Skip moves between a club's own youth and reserve sides.
+    const internal = /\b(U\d\d|Youth|Yth\.|Academy|B|II)$/i.test(r.from_club_name) || /\b(U\d\d|Youth|Yth\.|Academy|B|II)$/i.test(r.to_club_name);
+    if (!moves.has(r.player_id)) moves.set(r.player_id, []);
+    if (!internal) moves.get(r.player_id).push({ date, from: r.from_club_name, to: r.to_club_name, fee });
+    if (r.to_club_id !== p.tmClubId) return;
     const prev = joined.get(r.player_id);
-    if (!prev || r.transfer_date > prev.date) joined.set(r.player_id, { date: r.transfer_date.slice(0, 10), from: r.from_club_name, fee: Number(r.transfer_fee) || 0 });
+    if (!prev || date > prev.date) joined.set(r.player_id, { date, from: r.from_club_name, fee });
   });
-  // Last full season's appearances (July to June before the current season).
+  for (const [id, list] of moves) moves.set(id, list.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3));
+
+  // Market value history, thinned to at most 8 evenly spaced points (always keeping the latest).
+  const valuations = new Map();
+  await readCsvGz(files.player_valuations, r => {
+    if (!players.has(r.player_id)) return;
+    if (!valuations.has(r.player_id)) valuations.set(r.player_id, []);
+    valuations.get(r.player_id).push({ date: r.date.slice(0, 10), value: round2(Number(r.market_value_in_eur) / 1e6) });
+  });
+  for (const [id, list] of valuations) {
+    list.sort((a, b) => a.date.localeCompare(b.date));
+    if (list.length > 8) {
+      const step = (list.length - 1) / 7;
+      valuations.set(id, Array.from({ length: 8 }, (_, i) => list[Math.round(i * step)]));
+    }
+  }
+
+  // Last full season (July to June before the current season) plus the two before it.
   const seasonEnd = TODAY.getMonth() >= 6 ? TODAY.getFullYear() : TODAY.getFullYear() - 1;
-  const from = `${seasonEnd - 1}-07-01`, to = `${seasonEnd}-06-30`;
-  const stats = new Map();
-  await readCsvGz(files.appearances, r => {
-    if (r.date < from || r.date > to || !players.has(r.player_id)) return;
-    let s = stats.get(r.player_id);
-    if (!s) stats.set(r.player_id, s = { apps: 0, minutes: 0, goals: 0, assists: 0, leagueMinutes: 0, leagueGames: 0 });
-    const m = Number(r.minutes_played) || 0;
-    s.apps++; s.minutes += m; s.goals += Number(r.goals) || 0; s.assists += Number(r.assists) || 0;
-    if (TM_LEAGUE_GAMES[r.competition_id]) { s.leagueMinutes += m; s.leagueGames = TM_LEAGUE_GAMES[r.competition_id]; }
+  const lastStart = seasonEnd - 1, firstStart = seasonEnd - 3;
+  const from = `${firstStart}-07-01`, to = `${seasonEnd}-06-30`;
+  const COMP_GROUP = { domestic_league: 'league', domestic_cup: 'cups', domestic_super_cup: 'cups', other: 'cups', international_cup: 'europe', national_team_competition: 'national' };
+  const games = new Map();
+  await readCsvGz(files.games, r => {
+    if (r.date < `${lastStart}-07-01` || r.date > to) return;
+    games.set(r.game_id, { group: COMP_GROUP[r.competition_type] || 'cups', home: r.home_club_id, hg: Number(r.home_club_goals), ag: Number(r.away_club_goals) });
   });
-  return { players, byDob, clubs, joined, stats, statsSeason: `${seasonEnd - 1}/${String(seasonEnd).slice(2)}` };
+  const seasonOf = date => { const y = Number(date.slice(0, 4)); return Number(date.slice(5, 7)) >= 7 ? y : y - 1; };
+  const blank = () => ({ apps: 0, minutes: 0, goals: 0, assists: 0 });
+  const stats = new Map(), previous = new Map();
+  await readCsvGz(files.appearances, r => {
+    if (r.date < from || r.date > to) return;
+    const p = players.get(r.player_id); if (!p) return;
+    const m = Number(r.minutes_played) || 0, g = Number(r.goals) || 0, a = Number(r.assists) || 0;
+    const season = seasonOf(r.date);
+    if (season < lastStart) {
+      if (!previous.has(r.player_id)) previous.set(r.player_id, {});
+      const ps = previous.get(r.player_id);
+      const x = ps[season] || (ps[season] = blank());
+      x.apps++; x.minutes += m; x.goals += g; x.assists += a;
+      return;
+    }
+    let s = stats.get(r.player_id);
+    if (!s) stats.set(r.player_id, s = Object.assign(blank(), { yellowCards: 0, redCards: 0, leagueMinutes: 0, leagueGames: 0, byCompetition: {}, cleanSheets: p.subPosition === 'Goalkeeper' ? 0 : undefined }));
+    s.apps++; s.minutes += m; s.goals += g; s.assists += a;
+    s.yellowCards += Number(r.yellow_cards) || 0; s.redCards += Number(r.red_cards) || 0;
+    if (TM_LEAGUE_GAMES[r.competition_id]) { s.leagueMinutes += m; s.leagueGames = TM_LEAGUE_GAMES[r.competition_id]; }
+    const game = games.get(r.game_id);
+    const group = game ? game.group : (TM_LEAGUE_GAMES[r.competition_id] ? 'league' : 'cups');
+    const c = s.byCompetition[group] || (s.byCompetition[group] = blank());
+    c.apps++; c.minutes += m; c.goals += g; c.assists += a;
+    // Clean sheet: a keeper who played 60+ minutes in a game where their side conceded nothing.
+    if (s.cleanSheets !== undefined && game && m >= 60) {
+      const conceded = r.player_club_id === game.home ? game.ag : game.hg;
+      if (conceded === 0) s.cleanSheets++;
+    }
+  });
+  return { players, byDob, clubs, joined, moves, valuations, stats, previous, firstStart, lastStart,
+    statsSeason: `${lastStart}/${String(seasonEnd).slice(2)}` };
 }
 
 // ---------- 2. match football-data squads to Transfermarkt players ----------
@@ -230,10 +286,19 @@ function buildPlayer(fdp, tmp, team, club, tm) {
     rating: tmp ? rating(tmp, age, s) : null,
     lastSeason: s ? {
       season: tm.statsSeason, apps: s.apps, minutes: s.minutes, goals: s.goals, assists: s.assists,
-      leagueMinutesShare: round1(share * 100) / 100,
-      goalsPer90: s.minutes >= 450 ? round1(s.goals / s.minutes * 900) / 10 : null,
-      assistsPer90: s.minutes >= 450 ? round1(s.assists / s.minutes * 900) / 10 : null
+      yellowCards: s.yellowCards, redCards: s.redCards,
+      cleanSheets: s.cleanSheets,
+      leagueMinutesShare: round2(share),
+      goalsPer90: s.minutes >= 450 ? round2(s.goals / s.minutes * 90) : null,
+      assistsPer90: s.minutes >= 450 ? round2(s.assists / s.minutes * 90) : null,
+      byCompetition: s.byCompetition
     } : null,
+    previousSeasons: tmp && tm.previous.get(tmp.tmId) ? Object.entries(tm.previous.get(tmp.tmId))
+      .sort((a, b) => b[0] - a[0])
+      .map(([y, x]) => Object.assign({ season: `${y}/${String(Number(y) + 1).slice(2)}` }, x)) : [],
+    marketValueHistory: tmp ? tm.valuations.get(tmp.tmId) || [] : [],
+    peakValue: tmp && tmp.peak != null ? round1(tmp.peak) : null,
+    transfers: tmp ? tm.moves.get(tmp.tmId) || [] : [],
     internationalCaps: tmp ? tmp.caps : null,
     imageUrl: tmp && tmp.image && !/default\.jpg/.test(tmp.image) ? tmp.image : null,
     transfermarktUrl: tmp ? tmp.url : null,
@@ -275,7 +340,7 @@ function analyseSquad(club, squad) {
     const coverGap = slots - backups.length;
     if (coverGap > 0 && st.length >= slots) { parts.push(0.25 * coverGap / slots); reasons.push(`thin cover: ${backups.length} backup${backups.length === 1 ? '' : 's'}`); }
     const need = 1 - parts.reduce((acc, x) => acc * (1 - x), 1);
-    needs[pos] = round1(need * 100) / 100;
+    needs[pos] = round2(need);
     needReasons[pos] = reasons.length ? reasons.join('; ') : 'well covered';
   }
   return { squadLevel, needs, needReasons, depth, weakestStarter };

@@ -4,7 +4,7 @@ This client-side model ranks transfer targets for 132 clubs across 7 leagues, us
 
 | File | What it is |
 |---|---|
-| `data.json` / `data.js` | Generated data. `data.js` sets `window.TRANSFER_DATA` for pages opened straight from disk. About 3 MB, or about 0.5 MB gzipped. |
+| `data.json` / `data.js` | Generated data. `data.js` sets `window.TRANSFER_DATA` for pages opened straight from disk. About 5 MB, or about 0.7 MB gzipped (GitHub Pages serves it gzipped). |
 | `scoring.js` | Scoring engine. Exposes `window.TransferFit`, or use `require` in Node. |
 | `refresh/refresh.js` | Daily refresh: `FOOTBALL_DATA_KEY=… node refresh/refresh.js [outDir]`. Node 18+, no packages. |
 | `refresh/club-profiles.json` | Hand-set extras per club: search aliases, playing style, curated transfer budget, preferred age range. |
@@ -79,7 +79,14 @@ interface Player {
   joinedClub: string | null; joinedClubEstimated: boolean; joinedFrom: string | null;
   rating: number | null;      // 40-95, see above
   lastSeason: { season: string; apps: number; minutes: number; goals: number; assists: number;
-                leagueMinutesShare: number /* 0-1 */; goalsPer90: number | null; assistsPer90: number | null } | null;
+                yellowCards: number; redCards: number; cleanSheets?: number /* keepers: 60+ min, side conceded 0 */;
+                leagueMinutesShare: number /* 0-1 */; goalsPer90: number | null; assistsPer90: number | null;
+                byCompetition: Partial<Record<'league' | 'cups' | 'europe' | 'national',
+                                { apps: number; minutes: number; goals: number; assists: number }>> } | null;
+  previousSeasons: { season: string; apps: number; minutes: number; goals: number; assists: number }[];  // up to 2, newest first
+  marketValueHistory: { date: string; value: number /* €m */ }[];  // up to 8 points, oldest first
+  peakValue: number | null;   // €m
+  transfers: { date: string; from: string; to: string; fee: number | null /* €m; 0 = free or loan */ }[];  // last 3, newest first, youth moves skipped
   internationalCaps: number | null; imageUrl: string | null; transfermarktUrl: string | null;
   dataQuality: 'full' | 'moved-after-snapshot' | 'squad-only';
 }
