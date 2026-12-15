@@ -263,6 +263,40 @@ a.tbtn{color:var(--text)}a.tbtn,a.btn{text-decoration:none;display:inline-flex;a
 .nn{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;border-radius:12px;cursor:pointer}
 .nn .crest{box-shadow:0 6px 18px rgba(0,0,0,.08)}.nn .crest:not(.m){width:32px;height:32px;font-size:11px}
 .nc{position:absolute;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:var(--accent);color:var(--on);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 12%,transparent)}
+.loading{display:flex;align-items:center;gap:12px;justify-content:center;padding:120px 0;color:var(--muted)}.spin{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--accent);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.info{background:var(--surface-2);border-radius:10px;padding:12px 14px;font-size:14px;line-height:21px;margin:0 0 14px}
+.posr{margin:0 0 12px}
+.nb{white-space:nowrap}
+body.notray{padding-bottom:24px}body.notray .tray{display:none}
+.tfull{display:block;font-size:12px}
+@media(max-width:639px){
+ .hero .long{display:none}
+ .chead .note{white-space:normal!important;overflow:visible!important}
+ .needs{flex-wrap:wrap;overflow:visible!important}.needs{flex-direction:row!important}.needs .nrow{width:auto!important;flex:0 0 auto!important;padding:8px 12px!important;min-height:44px;align-items:center;border-radius:22px!important}.needs .nrow .nr{display:none}.needs .nrow .badge{display:none}
+ .needs .nrow.u b::before,.needs .nrow.m b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--risk);vertical-align:1px}.needs .nrow.m b::before{background:var(--warn)}
+ .needs .nrow[aria-pressed=true]{outline:2px solid var(--accent)}
+ .card .c2{display:none}.card .chips .chip:nth-child(n+2){display:none}.card{gap:8px;padding:14px!important}
+ .card .note{font-size:12px;line-height:17px}
+ .card .c3{flex-wrap:nowrap}.card .c3 .chips{flex:1 1 0!important;min-width:0;overflow:hidden}.acts{flex:none}.card .chips .chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .acts .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .tbtn,.cmpl,.tabs button,.x,.btn,.alt,.ghost{min-height:44px}.tbtn,.cmpl{min-width:44px;justify-content:center}.acts{gap:6px;display:flex}
+ .lhead .tabs button{height:44px}
+}
+.cmp th.corner{min-width:110px}
+.cmp tr.sec th{position:sticky;left:0;text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:18px;font-weight:600;background:var(--surface)}
+.cmp tbody th[scope=row]{position:sticky;left:0;background:var(--surface);z-index:1;font-weight:500;white-space:nowrap}
+.cmp thead th:first-child{position:sticky;left:0;background:var(--surface);z-index:2}
+.cmp td .tick{color:var(--accent);font-weight:700}.cmp td.best{font-weight:700}
+.mb{display:inline-block;width:56px;height:6px;border-radius:3px;background:var(--surface-2);margin-left:8px;vertical-align:middle;overflow:hidden}.mb i{display:block;height:100%;background:var(--f1)}
+.ms path{fill:none;stroke:var(--f1);stroke-width:1.6}
+.cmp .fl .chip{font-size:11px;margin:2px 0;display:inline-block}
+.cmp .sm{font-size:11px}.ghost.rm{font-size:12px;padding:0;min-height:0;color:var(--muted)}
+@media(max-width:639px){.modal{inset:0!important;transform:none!important;width:100%!important;max-height:none!important;border-radius:0!important;padding:16px!important}.cmp th,.cmp td{padding:8px 6px!important;font-size:13px}.cmp thead th{min-width:120px;vertical-align:top}.cmp .ch{flex-direction:column;align-items:flex-start;gap:6px}.cmp th.corner{min-width:92px}.mb{width:32px;margin-left:4px}.ms{width:90px}}
+@media(max-width:639px){.pname{min-height:44px;margin:-10px 0;text-align:left}}
+.dh{display:flex;align-items:center;gap:14px}.dring{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}.dring span{font-size:12px;font-weight:600}
+.dsec{border-top:1px solid var(--border);padding-top:10px}.dsec summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:36px}.dsec summary::-webkit-details-marker{display:none}.dsec summary::after{content:"+";font-size:18px;color:var(--muted)}.dsec[open] summary::after{content:"−"}.dsec>*:not(summary){margin-top:8px}
+.sgrid{gap:6px}.sgrid div{padding:8px 10px}.sgrid b{font-size:17px}.sgrid span{font-size:11px;line-height:15px}
+@media(max-width:639px){.drawer{padding:18px!important;gap:20px!important}.drawer::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--border);margin:-6px auto 0;flex:none}.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.dh .nm{font-size:20px;line-height:26px}}
 /* motion */
 @media(prefers-reduced-motion:no-preference){
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}@keyframes halo{0%,100%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 12%,transparent)}50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--accent) 4%,transparent)}}
@@ -334,10 +368,9 @@ a.tbtn{color:var(--text)}a.tbtn,a.btn{text-decoration:none;display:inline-flex;a
 <div class="tray" id="tray"></div>
 <div id="layer"></div>
 
-<script src="data.js"></script>
 <script src="scoring.js"></script>
 <script>
-{
+(async()=>{
 const $=(s,r=document)=>r.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -345,10 +378,12 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 const app=$('#app'),layer=$('#layer'),tray=$('#tray');
 
 /* ---------- data and engine (data.js + scoring.js, v2) ---------- */
-const TF=window.TransferFit,D=window.TRANSFER_DATA;
-if(!TF||!D||!TF.init){app.innerHTML=`<div class="banner" role="alert"><span>Could not load the player data or scoring engine.</span><button class="btn" onclick="location.reload()">Retry</button></div>`;throw new Error('missing data')}
+const TF=window.TransferFit;
+const fail=()=>{app.innerHTML=`<div class="banner" role="alert"><span>Could not load the club data. Check your connection.</span><button class="btn" onclick="location.reload()">Retry</button></div>`};
+const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+let D;try{if(!TF||!TF.init)throw 0;D=await getJSON('data/core.json')}catch(e){fail();return}
 TF.init(D);
-const {clubs,players,meta}=D;
+const {clubs,meta}=D;const players=[];const FEAT=D.featured||{rising:[],underrated:[],players:[]};
 const W=TF.DEFAULT_WEIGHTS,WL=TF.WEIGHT_LABELS,POS_NAME=TF.POSITION_NAMES;
 const PART=Object.keys(W).map((k,i)=>({k,name:WL[k],color:`var(--p${i+1})`,w:Math.round(W[k]*100)}));
 const GROUPS={All:null,GK:['GK'],DEF:['CB','FB'],MID:['DM','CM','AM'],FWD:['W','ST']};
@@ -363,7 +398,7 @@ const money=v=>v==null?'n/a':v>=1000?'€'+(Math.round(v/10)/100)+'bn':'€'+(v>
 const lc=s=>s?s[0].toLowerCase()+s.slice(1):s;
 const year=d=>d?String(d).slice(0,4):'unknown';
 const dateLabel=iso=>{try{return new Date(iso).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}catch(e){return iso}};
-const playerById=Object.fromEntries(players.map(p=>[p.id,p]));
+const playerById=Object.fromEntries(FEAT.players.map(p=>[p.id,p]));
 const clubById=Object.fromEntries(clubs.map(c=>[c.id,c]));
 const OPTS={includeUnavailable:true};
 const cache={};
@@ -388,21 +423,9 @@ const LCODE={'Premier League':'PL','La Liga':'PD','Bundesliga':'BL1','Serie A':'
 const lgLogo=(l,size=18)=>LCODE[l]?`<span class="lg" style="width:${size}px;height:${size}px" aria-hidden="true">${IMG('https://crests.football-data.org/'+LCODE[l]+'.png','li',1)}</span>`:'';
 const PLAY='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
 const hlUrl=p=>'https://www.youtube.com/results?search_query='+encodeURIComponent(`${p.name} ${p.club||''} highlights`);
-const hlLink=(p,cls='tbtn')=>`<a class="${cls} hl" href="${hlUrl(p)}" target="_blank" rel="noopener" aria-label="Watch ${esc(p.name)} highlights on YouTube (opens in a new tab)">${PLAY}Highlights</a>`;
+const hlLink=(p,cls='tbtn')=>`<a class="${cls} hl" href="${hlUrl(p)}" target="_blank" rel="noopener" aria-label="Find ${esc(p.name)} highlights on YouTube (opens in a new tab)">${PLAY}<span class="bl">Find highlights</span></a>`;
 const MON=d=>{try{return new Date(d).toLocaleDateString(undefined,{month:'short',year:'numeric'})}catch(e){return d}};
-let STARS=null;
-function risingStars(){
-  if(STARS)return STARS;
-  const out=[];
-  for(const p of players){
-    const h=p.marketValueHistory,ls=p.lastSeason;
-    if(p.age==null||p.age>21||!h||h.length<2||!ls||!(ls.minutes>=900))continue;
-    const a=h[h.length-2],b=h[h.length-1];if(!(b.value>a.value))continue;
-    const rise=b.value-a.value,pct=rise/Math.max(a.value,1);
-    out.push({p,a,b,rise,pct,score:rise*0.6+Math.min(pct,3)*10+ls.minutes/600});
-  }
-  STARS=out.sort((x,y)=>y.score-x.score).slice(0,12);return STARS;
-}
+const risingStars=()=>FEAT.rising.map(x=>({...x,p:playerById[x.id],a:x.from,b:x.to})).filter(x=>x.p);
 function starLine(x){
   const p=x.p,ls=p.lastSeason,pos=p.detailedPosition||POS_NAME[p.position];
   const gk=p.position==='GK';
@@ -416,25 +439,14 @@ function slider(id,title,desc,items){
     <div class="shd"><div><h2 id="${id}h">${title}</h2><p class="mut">${desc}</p></div>
     <div class="sarrows"><button class="x" data-slide="-1" data-track="${id}" aria-label="Previous">‹</button><button class="x" data-slide="1" data-track="${id}" aria-label="Next">›</button></div></div>
     <div class="track" id="${id}" tabindex="0" aria-label="${title}, scroll sideways">${items.map((x,i)=>{const p=x.p,c=clubById[p.clubId];return `<article class="star" aria-label="${esc(p.name)}">
-      <div class="stop">${avatar(p,'div','width:64px;height:64px;font-size:18px')}<div style="min-width:0"><span class="rank tn">#${i+1}</span><b class="snm">${esc(p.name)}</b><span class="note">${p.age} · ${c?crest(c,'s'):''} ${esc(p.club)}</span></div></div>
+      <div class="stop">${avatar(p,'div','width:64px;height:64px;font-size:18px')}<div style="min-width:0"><span class="rank tn">#${i+1}</span><b class="snm">${esc(p.name)}</b><span class="note">Age ${p.age}</span><span class="note">${c?crest(c,'s'):''} ${esc(p.club)}</span></div></div>
       <p class="sline">${x.line}</p>
       <div class="rise"><span class="up tn">${x.head}</span><span class="note">${x.sub}</span></div>
-      <div class="sact"><button class="tbtn" data-solo="${esc(p.id)}">Best clubs for him</button>${hlLink(p)}</div>
+      <div class="sact"><button class="tbtn" data-solo="${esc(p.id)}">Best clubs for him</button>${hlLink(p)}<button class="tbtn" data-cmp-btn="${esc(p.id)}" aria-label="Compare ${esc(p.name)}"><span class="bl">${S.cmp.includes(p.id)?'Remove from compare':'Add to compare'}</span></button></div>
     </article>`}).join('')}</div>
   </section>`;
 }
-let UNDER=null;
-function underrated(){
-  if(UNDER)return UNDER;
-  const r=[];
-  for(const p of players){const ls=p.lastSeason;
-    if(!(p.marketValue>0&&p.marketValue<=25&&p.rating!=null&&ls&&ls.minutes>=1500&&p.age>=19&&p.age<=28))continue;
-    const ga=((ls.goals||0)+(ls.assists||0))/ls.minutes*90,def=p.position==='GK'||p.position==='CB';
-    r.push({p,ga,def,s:(p.rating-(57.5+5.47*Math.log(p.marketValue)))+(def?0:ga*4)+(ls.leagueMinutesShare||0)*2});}
-  r.sort((a,b)=>b.s-a.s);const cnt={},out=[];
-  for(const x of r){const g=x.p.position;if((cnt[g]||0)>=2)continue;cnt[g]=(cnt[g]||0)+1;out.push(x);if(out.length===12)break}
-  return UNDER=out;
-}
+const underrated=()=>FEAT.underrated.map(x=>({...x,p:playerById[x.id]})).filter(x=>x.p);
 function renderNet(){
   const per={},pick=[];
   for(const c of [...clubs].sort((a,b)=>b.squadValue-a.squadValue)){if((per[c.league]||0)>=2)continue;per[c.league]=(per[c.league]||0)+1;pick.push(c);if(pick.length===12)break}
@@ -466,8 +478,8 @@ const topNeed=c=>Object.entries(c.needs).sort((a,b)=>b[1]-a[1])[0];
 const FLAG={recentSigning:'Joined in the last year',eliteSeller:'Elite seller, hard to prise away',biggerSeller:'Selling club is bigger',contractEnding:'Contract ends this season',contractShort:'Short contract left'};
 
 /* ---------- state ---------- */
-const FDEF=()=>({grp:'All',pos:null,fee:null,age:40,league:'',sort:'fit',recent:false});
-const S={view:'home',club:null,drawer:null,modal:false,fOpen:false,solo:null,tab:meta.leagues[0],trayOpen:false,f:FDEF(),cmp:[],pins:new Set(store.get('tf-pins',[])),recent:store.get('tf-recent',[])};
+const FDEF=()=>({grp:'All',pos:null,fee:null,age:40,league:'',sort:'fit',recent:false,weak:false});
+const S={view:'home',club:null,drawer:null,modal:false,fOpen:false,solo:null,tab:meta.leagues[0],trayOpen:false,f:FDEF(),cmp:store.get('tf-cmp',[]).slice(0,3),pins:new Set(store.get('tf-pins',[])),recent:store.get('tf-recent',[])};
 let lastFocus=null;
 
 /* ---------- small renderers ---------- */
@@ -487,7 +499,7 @@ function segbar(r){
 const EXTRA_AL={'man-united':['man utd','man united','mufc','united','manchester utd'],'man-city':['man city','city','mcfc'],tottenham:['spurs','thfc'],barca:['barca','barça','fcb','blaugrana'],dortmund:['bvb'],psg:['psg','paris sg'],inter:['inter milan','internazionale'],milan:['ac milan','acm','rossoneri'],juventus:['juve'],'real-madrid':['real','rmcf'],atleti:['atletico','atletico madrid','atleti'],newcastle:['toon','nufc'],'aston-villa':['villa','avfc'],liverpool:['lfc','reds'],chelsea:['cfc','blues'],bayern:['bayern munich','fc bayern'],'rb-leipzig':['leipzig'],'sporting-cp':['sporting'],'sl-benfica':['benfica'],'olympique-lyon':['lyon','ol'],marseille:['om']};
 const fold=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ø/g,'o').replace(/ł/g,'l').replace(/ı/g,'i').replace(/ß/g,'ss').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 const CLUB_IDX=clubs.map(c=>({c,name:fold(c.name),full:fold(c.fullName||''),al:[...(c.aliases||[]),...(EXTRA_AL[c.id]||[]),c.tla||''].map(fold).filter(Boolean),lg:fold(c.league),co:fold(c.country)}));
-const PLAYER_IDX=players.filter(p=>p.marketValue!=null).map(p=>({p,name:fold(p.name)}));
+const PLAYER_IDX=[];
 function clubScore(x,q){
   if(x.name.startsWith(q)||x.full.startsWith(q))return 100;
   if(x.al.some(a=>a===q))return 95;
@@ -552,17 +564,34 @@ modeBtn.addEventListener('click',()=>{const m=eff()==='dark'?'light':'dark';root
 new MutationObserver(paintMode).observe(root,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintMode);
 if(/Mac|iPhone|iPad/.test(navigator.platform))$('#kbd').textContent='⌘K';
+let PLAYERS_OK=false;
+const playersReady=getJSON('data/players.json').then(ps=>{
+  for(const p of ps){const f=playerById[p.id];if(f){Object.assign(f,p);players.push(f)}else{playerById[p.id]=p;players.push(p)}}
+  for(const p of players)if(p.marketValue!=null)PLAYER_IDX.push({p,name:fold(p.name)});
+  PLAYERS_OK=true;renderTray();
+}).catch(e=>{console.error(e)});
+const DET={};
+function loadDetails(p){const code=(meta.leagueCodes||{})[p.league]||'OTHER';
+  if(!DET[code])DET[code]=getJSON('data/details/'+code+'.json').then(d=>{for(const id in d){const q=playerById[id];if(q){const x=d[id];if(x.byCompetition&&q.lastSeason){q.lastSeason={...q.lastSeason,byCompetition:x.byCompetition}}const {byCompetition,...rest}=x;Object.assign(q,rest);q._det=1}}}).catch(()=>{delete DET[code]});
+  return DET[code]}
+const needDetails=ids=>{const ps=ids.map(id=>playerById[id]).filter(p=>p&&!p._det);if(!ps.length)return;Promise.all(ps.map(loadDetails)).then(()=>{if(layer.innerHTML)renderLayer()})};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#topSearch input').focus()}});
 
 /* ---------- routing: '' home · #method · #<club> · #<club>--<player> · #player-<id> ---------- */
 function go(id){location.hash=id}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
+  if(!PLAYERS_OK&&h&&h!=='method'){app.innerHTML=`<div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading players…</div>`;playersReady.then(()=>{if(PLAYERS_OK)route();else fail()});return}
+  const cm=h.match(/^(?:(.+?)--)?compare--(.*)$/);
+  if(cm){const ids=cm[2].split(',').filter(id=>playerById[id]).slice(0,3);if(ids.length)S.cmp=ids;saveCmp();
+    if(cm[1]&&clubById[cm[1]]){if(!S.club||S.club.id!==cm[1]){S.club=clubById[cm[1]];S.f=FDEF()}S.view='club'}else if(S.view==='club'&&!cm[1])S.view='home';
+    S.drawer=null;S.solo=null;S.modal=true;render();return}
+  S.modal=false;
   const [cid,pid]=h.split('--');
   if(h==='method'){S.view='method';S.drawer=null}
   else if(h.startsWith('player-')&&playerById[h.slice(7)]){if(S.view!=='club'||!S.club)S.view=S.view==='method'?'method':'home';S.drawer=null;S.solo=h.slice(7);render();return}
   else if(clubById[cid]){
-    if(!S.club||S.club.id!==cid){S.club=clubById[cid];S.f=FDEF();S.cmp=[];
+    if(!S.club||S.club.id!==cid){S.club=clubById[cid];S.f=FDEF();
       S.recent=[cid,...S.recent.filter(x=>x!==cid)].slice(0,5);store.set('tf-recent',S.recent)}
     S.view='club';S.drawer=pid&&playerById[pid]?pid:null;
   } else {S.view='home';S.drawer=null}
@@ -575,10 +604,10 @@ function renderHome(){
   const list=clubs.filter(c=>c.league===S.tab).sort((a,b)=>a.valueRank-b.valueRank);
   app.innerHTML=`<section class="hero"><div class="hcopy">
       <h1>Find the players who fit your club.</h1>
-      <p>Pick a club to see where its ${esc(meta.seasonLabel)} squad is short, then get ranked transfer targets with a fit score out of 100 and the reasons behind it. ${clubs.length} clubs across ${meta.leagues.length} leagues.</p>
+      <p>Pick a club to see where its squad is short<span class="long"> in ${esc(meta.seasonLabel)}, then get ranked transfer targets with a fit score out of 100 and the reasons behind it. ${clubs.length} clubs across ${meta.leagues.length} leagues</span>.</p>
       <div class="search big" id="heroSearch">
         <label class="box"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" style="stroke:var(--muted)" stroke-width="2"/><path d="M20 20l-4-4" style="stroke:var(--muted)" stroke-width="2" stroke-linecap="round"/></svg>
-        <span class="sr">Search a club or player</span><input type="search" id="heroInput" placeholder="Search a club or player, e.g. Arsenal" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="heroRes"></label>
+        <span class="sr">Search a club or player</span><input type="search" id="heroInput" placeholder="${matchMedia('(max-width:639px)').matches?'Search clubs or players':'Search a club or player, e.g. Arsenal'}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="heroRes"></label>
         <ul class="results" id="heroRes" role="listbox" hidden></ul>
       </div></div>${matchMedia('(min-width:1100px)').matches?renderNet():''}
     </section>
@@ -601,10 +630,13 @@ function filtered(){
   const plays=(x,ps)=>ps.includes(x.fitPosition)||ps.includes(x.player.position)||(x.player.secondaryPositions||[]).some(q=>ps.includes(q));
   const r=ranked(c).filter(x=>(f.recent||x.available!==false)&&(f.pos?plays(x,[f.pos]):!g||plays(x,g))&&(f.fee==null||x.estimatedFee<=f.fee)&&(x.age==null||x.age<=f.age)&&(!f.league||x.player.league===f.league));
   const by={fit:(a,b)=>b.score-a.score,vfm:(a,b)=>b.score/Math.sqrt(Math.max(a.estimatedFee,1))-a.score/Math.sqrt(Math.max(b.estimatedFee,1)),age:(a,b)=>(a.age??99)-(b.age??99)||b.score-a.score,value:(a,b)=>(b.player.marketValue||0)-(a.player.marketValue||0)};
-  return r.sort(by[f.sort]);
+  r.sort(by[f.sort]);
+  WEAKN=r.filter(x=>x.label==='Weak fit').length;
+  return f.weak?r:r.filter(x=>x.label!=='Weak fit');
 }
+let WEAKN=0;
 function activeFilters(){const f=S.f;return (f.fee!=null?1:0)+(f.age<40?1:0)+(f.league?1:0)+(f.sort!=='fit'?1:0)+(f.recent?1:0)}
-let CUR=[];
+let CUR=[],SHARED=[];
 const SHOW=40;
 function renderClub(){
   const c=S.club,f=S.f;
@@ -615,10 +647,14 @@ function renderClub(){
   const shown=list.slice(0,S.shown||SHOW);
   const sortName={fit:'fit score',vfm:'value for money',age:'age',value:'market value'}[f.sort];
   const st=styleTags(c);
+  const best=Math.max(0,...ranked(c).filter(x=>x.available!==false).map(x=>x.score)),maxNeed=Math.max(0,...Object.values(c.needs));
+  const covered=best<60&&maxNeed<0.5;
+  const conCount={};shown.forEach(r=>(r.cons||[]).slice(0,1).forEach(t=>conCount[t]=(conCount[t]||0)+1));
+  SHARED=Object.keys(conCount).filter(t=>shown.length>=3&&conCount[t]>=shown.length*0.6);
   app.innerHTML=`
   <section class="chead" aria-label="Club">
     ${crest(c,'l')}
-    <div class="who"><div class="over lgo">${lgLogo(c.league,16)}${esc(c.league)} · ${esc(c.country)}</div><h1>${esc(c.name)}</h1><div class="note">${c.manager?`Manager ${esc(c.manager)} · `:''}${c.squadSize} players · average age ${esc(c.averageAge)}</div></div>
+    <div class="who"><div class="over lgo">${lgLogo(c.league,16)}${esc(c.league)} · ${esc(c.country)}</div><h1>${esc(c.name)}</h1><div class="note"><span class="nb">${c.manager?`Manager ${esc(c.manager)}`:''}</span>${c.manager?' · ':''}<span class="nb">${c.squadSize} players · average age ${esc(c.averageAge)}</span></div></div>
     <div class="pills">
       <div class="pill" title="${esc(c.budgetSource)}"><div>Budget${/estimated/.test(c.budgetSource)?' (est.)':''}</div><div class="tn">${money(c.transferBudget)}</div></div>
       <div class="pill"><div>Squad value</div><div class="tn">${money(c.squadValue)}</div></div>
@@ -637,14 +673,14 @@ function renderClub(){
         ${SLOTS.map(([p,x,y,lab])=>{const n=needOf(c.needs[p]||0);return `<button class="dot ${n.cls}" data-pos="${p}" aria-pressed="${f.pos===p}" aria-label="${lab}, ${esc(POS_NAME[p])}: ${n.label} need. Show ${esc(POS_NAME[p].toLowerCase())} targets" style="left:${x}%;top:${y}%;background:${n.c};color:${n.cls==='d'?'var(--text)':'var(--on)'}">${lab}</button>`}).join('')}
       </div>
       <div class="plegend"><span><i style="background:var(--risk)"></i>Urgent</span><span><i style="background:var(--warn)"></i>Moderate</span><span><i style="background:var(--covered)"></i>Covered</span></div>
-      <div class="needs">${needs.slice(0,5).map(([p,v])=>{const n=needOf(v);return `<button class="nrow" data-pos="${p}" aria-pressed="${f.pos===p}">${badge(n)}<span><b>${esc(POS_NAME[p])}:</b> ${esc(c.needReasons[p]||'')}</span></button>`}).join('')}</div>
+      <div class="needs">${needs.slice(0,5).map(([p,v])=>{const n=needOf(v);return `<button class="nrow ${n.cls}" data-pos="${p}" aria-pressed="${f.pos===p}">${badge(n)}<span><b>${esc(POS_NAME[p])}</b><span class="nr">: ${esc(c.needReasons[p]||'')}</span></span></button>`}).join('')}</div>
       ${st.length?`<div><div class="over" style="margin-bottom:8px">Playing style</div><div class="chips">${st.map(t=>`<span class="chip st">${t}</span>`).join('')}</div></div>`:''}
       <div class="budget">Budget: up to <b>${money(c.transferBudget)}</b> (${esc(c.budgetSource)}). Prefers ages ${esc(c.preferredAgeRange.join(' to '))}.</div>
     </aside>
     <section aria-labelledby="rp">
       <div class="lhead">
         <h2 id="rp">Recommended players</h2>
-        <span class="tn mut" style="font-size:13px">${list.length} player${list.length===1?'':'s'} · sorted by ${sortName}${f.pos?` · ${esc(POS_NAME[f.pos])} <button class="ghost" data-act="clearpos" style="min-height:0;font-size:13px">Clear</button>`:''}</span>
+        <span class="tn mut" style="font-size:13px">${f.weak?`${list.length} player${list.length===1?'':'s'}`:`${list.length} good option${list.length===1?'':'s'}`} · sorted by ${sortName}${f.pos?` · ${esc(POS_NAME[f.pos])} <button class="ghost" data-act="clearpos" style="min-height:0;font-size:13px">Clear</button>`:''}</span>
         <div class="tabs" role="group" aria-label="Position" style="margin-left:auto">${Object.keys(GROUPS).map(g=>`<button data-grp="${g}" aria-pressed="${!f.pos&&f.grp===g}">${g}</button>`).join('')}</div>
       </div>
       <button class="btn fbtn" data-act="filters" aria-expanded="${S.fOpen}" aria-controls="filters" style="margin-bottom:16px;width:100%">${S.fOpen?'Hide filters':'Filters'}${activeFilters()?` (${activeFilters()})`:''}</button>
@@ -655,15 +691,19 @@ function renderClub(){
         <label class="f">Sort by<select id="sort">${[['fit','Fit score'],['vfm','Value for money'],['age','Age'],['value','Market value']].map(([v,t])=>`<option value="${v}"${v===f.sort?' selected':''}>${t}</option>`).join('')}</select></label>
         <label class="check"><input type="checkbox" id="recent"${f.recent?' checked':''}> Show recent signings</label>
       </div>
-      <div class="list">${shown.length?shown.map(card).join(''):`<div class="empty"><p>No players match these filters.</p><button class="btn" data-act="reset">Reset filters</button></div>`}</div>
+      ${covered?`<div class="info" role="note"><b>${esc(c.name)}'s squad is well covered.</b> No position has a big gap, so the best scores are lower. These are upgrade options rather than must-signs.</div>`:''}
+      ${f.pos&&c.needReasons[f.pos]?`<p class="note posr"><b>${esc(POS_NAME[f.pos])}:</b> ${esc(c.needReasons[f.pos])}</p>`:''}
+      ${SHARED.length?`<p class="note posr">${SHARED.map(t=>`Note for most of these players: ${esc(lc(t))}.`).join(' ')}</p>`:''}
+      <div class="list">${shown.length?shown.map(card).join(''):`<div class="empty"><p>${!f.weak&&WEAKN?'No good fits match. Only weaker options are left.':'No players match these filters.'}</p><button class="btn" data-act="reset">Reset filters</button></div>`}</div>
       ${list.length>shown.length?`<button class="btn morebtn" data-act="more" style="width:100%;margin-top:12px">Show more (${list.length-shown.length} left)</button>`:''}
+      ${!f.weak&&WEAKN&&list.length<=shown.length?`<button class="btn morebtn" data-act="weak" style="width:100%;margin-top:12px">Show weaker options (${WEAKN.toLocaleString()})</button>`:''}
       <p class="fresh">Data updated ${esc(dateLabel(meta.updatedAt))} · ${esc(meta.seasonLabel)} squads · stats from ${esc(meta.statsSeason)}. Ratings come from market value, age and minutes, not scouting.</p>
     </section>
   </div>`;
 }
 function chipsFor(r){
   const pros=(r.pros||[]).slice(0,2).map(t=>`<span class="chip">${esc(String(t).replace(/\s*\([^)]*\)/g,''))}</span>`);
-  const risk=[...(r.cons||[]).slice(0,1),...(r.riskFlags||[]).filter(f=>f==='eliteSeller'||f==='recentSigning').map(f=>FLAG[f])].slice(0,2).map(t=>`<span class="chip risk">${esc(t)}</span>`);
+  const risk=[...(r.cons||[]).slice(0,1).filter(t=>!SHARED.includes(t)),...(r.riskFlags||[]).filter(f=>f==='eliteSeller'||f==='recentSigning').map(f=>FLAG[f])].slice(0,2).map(t=>`<span class="chip risk">${esc(t)}</span>`);
   return pros.concat(risk).join('');
 }
 function card(r,i){
@@ -683,8 +723,8 @@ function card(r,i){
     <div class="c3"><span class="chips">${chipsFor(r)}</span>
       <span class="acts">
         ${hlLink(p)}
-        <button class="tbtn" data-pin="${esc(p.id)}" aria-pressed="${pin}" aria-label="${pin?'Unpin':'Pin'} ${esc(p.name)}">${pinIcon(pin)}${pin?'Pinned':'Pin'}</button>
-        <label class="cmpl${on?' on':''}${full?' dis':''}" title="${full?'You can compare up to 3 players':''}"><input type="checkbox" data-cmp="${esc(p.id)}"${on?' checked':''}${full?' disabled':''}>Compare</label>
+        <button class="tbtn" data-pin="${esc(p.id)}" aria-pressed="${pin}" aria-label="${pin?'Unpin':'Pin'} ${esc(p.name)}">${pinIcon(pin)}<span class="bl">${pin?'Pinned':'Pin'}</span></button>
+        <label class="cmpl${on?' on':''}${full?' dis':''}" title="${full?'You can compare up to 3 players':''}"><input type="checkbox" data-cmp="${esc(p.id)}" aria-label="Compare ${esc(p.name)}"${on?' checked':''}${full?' disabled':''}><span class="bl">Compare</span></label>
       </span>
     </div>
   </article>`;
@@ -718,15 +758,14 @@ function statsGrid(p){
   const shown=cells.filter(c=>!gk||!/Assists per|Goal involvements|Minutes per goal/.test(c[0]));
   let out=`<div class="stats"><div class="shead"><span class="over">${esc(ls.season||meta.statsSeason)} season</span>${ls.minutes!=null&&ls.leagueMinutesShare!=null?`<span class="note">Played ${Math.round(ls.leagueMinutesShare*100)}% of league minutes</span>`:''}</div>`;
   out+=ls.apps!=null?`<div class="sgrid">${shown.map(([k,v])=>`<div><b class="tn">${v??'–'}</b><span>${k}</span></div>`).join('')}</div>`:`<p class="note">No appearances recorded for ${esc(meta.statsSeason)}.</p>`;
-  if(ls.leagueMinutesShare!=null)out+=`<div class="mbar" aria-hidden="true"><i style="width:${Math.min(100,ls.leagueMinutesShare*100)}%"></i></div>`;
   const bc=ls.byCompetition;
   if(bc){const rows=[['League',bc.league],['Cups',bc.cups],['Europe',bc.europe],['Country',bc.national]].filter(r=>r[1]&&r[1].apps);
-    if(rows.length)out+=`<div class="over sub2">By competition</div><table class="stab"><thead><tr><th></th><th>Apps</th><th>Mins</th><th>Goals</th><th>Assists</th></tr></thead><tbody>${rows.map(([n,r])=>`<tr><th scope="row">${n}</th><td class="tn">${r.apps}</td><td class="tn">${(r.minutes||0).toLocaleString()}</td><td class="tn">${r.goals??0}</td><td class="tn">${r.assists??0}</td></tr>`).join('')}</tbody></table>`}
+    if(rows.length)out+=`<details class="dsec"><summary class="over">By competition</summary><table class="stab"><thead><tr><th></th><th>Apps</th><th>Mins</th><th>Goals</th><th>Assists</th></tr></thead><tbody>${rows.map(([n,r])=>`<tr><th scope="row">${n}</th><td class="tn">${r.apps}</td><td class="tn">${(r.minutes||0).toLocaleString()}</td><td class="tn">${r.goals??0}</td><td class="tn">${r.assists??0}</td></tr>`).join('')}</tbody></table></details>`}
   const prev=(p.previousSeasons||[]).filter(Boolean);
   if(prev.length){const all=[ls,...prev].filter(x=>x&&x.season);
-    out+=`<div class="over sub2">Recent seasons</div><table class="stab"><thead><tr><th></th><th>Apps</th><th>Mins</th><th>Goals</th><th>Assists</th></tr></thead><tbody>${all.map(r=>`<tr><th scope="row">${esc(r.season)}</th><td class="tn">${r.apps??'–'}</td><td class="tn">${r.minutes!=null?r.minutes.toLocaleString():'–'}</td><td class="tn">${r.goals??'–'}</td><td class="tn">${r.assists??'–'}</td></tr>`).join('')}</tbody></table>`}
+    out+=`<details class="dsec"><summary class="over">Recent seasons</summary><table class="stab"><thead><tr><th></th><th>Apps</th><th>Mins</th><th>Goals</th><th>Assists</th></tr></thead><tbody>${all.map(r=>`<tr><th scope="row">${esc(r.season)}</th><td class="tn">${r.apps??'–'}</td><td class="tn">${r.minutes!=null?r.minutes.toLocaleString():'–'}</td><td class="tn">${r.goals??'–'}</td><td class="tn">${r.assists??'–'}</td></tr>`).join('')}</tbody></table></details>`}
   const mh=p.marketValueHistory;
-  if(mh&&mh.length>1){const peak=p.peakValue??Math.max(...mh.map(x=>x.value||0));out+=`<div class="over sub2">Market value</div><div class="vrow"><div><b class="tn">${money(p.marketValue)}</b><span class="note">now</span></div><div><b class="tn">${money(peak)}</b><span class="note">peak</span></div></div>${spark(mh)}`}
+  if(mh&&mh.length>1){const peak=p.peakValue??Math.max(...mh.map(x=>x.value||0));out+=`<div class="over sub2">Market value</div><div class="vrow"><div><b class="tn">${money(p.marketValue)}</b><span class="note">now</span></div>${peak>(p.marketValue||0)?`<div><b class="tn">${money(peak)}</b><span class="note">peak</span></div>`:'<div><span class="note">This is his highest value so far</span></div>'}</div>${spark(mh)}`}
   const age=ageOn(p.birthDate)??p.age;
   const prof=[['Position',esc(p.detailedPosition||POS_NAME[p.position])],
     ['Also plays',(p.secondaryPositions||[]).length?esc(p.secondaryPositions.map(x=>POS_NAME[x]||x).join(', ')):null],
@@ -735,9 +774,9 @@ function statsGrid(p){
     ['Height',p.heightCm?p.heightCm+' cm':null],['Foot',p.preferredFoot?esc(p.preferredFoot[0].toUpperCase()+p.preferredFoot.slice(1)):null],
     ['At club since',p.joinedClub?`${esc(fullDate(p.joinedClub))}${p.joinedClubEstimated?' (est.)':''}${p.joinedFrom?`, from ${esc(p.joinedFrom)}`:''}`:null],
     ['Contract until',p.contractUntil?esc(fullDate(p.contractUntil)):'Unknown'],['Market value',money(p.marketValue)]].filter(r=>r[1]!=null);
-  out+=`<div class="over sub2">Profile</div><dl class="prof">${prof.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  out+=`<details class="dsec"><summary class="over">Profile</summary><dl class="prof">${prof.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></details>`;
   const tr=(p.transfers||[]).filter(Boolean).slice(0,3);
-  if(tr.length)out+=`<div class="over sub2">Recent moves</div><ul class="moves">${tr.map(t=>`<li><span class="tn mut">${esc(year(t.date))}</span><span>${esc(t.from||'?')} → ${esc(t.to||'?')}</span><b class="tn">${t.fee==null?'–':t.fee===0?'Free or loan':typeof t.fee==='number'?money(t.fee):esc(t.fee)}</b></li>`).join('')}</ul>`;
+  if(tr.length)out+=`<details class="dsec"><summary class="over">Recent moves</summary><ul class="moves">${tr.map(t=>`<li><span class="tn mut">${esc(year(t.date))}</span><span>${esc(t.from||'?')} → ${esc(t.to||'?')}</span><b class="tn">${t.fee==null?'–':t.fee===0?'Free or loan':typeof t.fee==='number'?money(t.fee):esc(t.fee)}</b></li>`).join('')}</ul></details>`;
   out+=`<p class="note">${p.dataQuality==='moved-after-snapshot'?'Moved after July 2026, so value and contract may be out of date. ':''}${p.transfermarktUrl?`<a href="${esc(p.transfermarktUrl)}" target="_blank" rel="noopener">Full Transfermarkt profile</a>`:''}</p></div>`;
   return out;
 }
@@ -746,6 +785,7 @@ const X='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><pat
 function renderDrawer(){
   const c=S.club,r=resultFor(c,S.drawer);
   if(!r){S.drawer=null;return ''}
+  if(!r.player._det)needDetails([r.player.id]);
   const p=r.player,on=S.cmp.includes(p.id),pin=S.pins.has(p.id),full=S.cmp.length>=3&&!on;
   const verdict=`${r.label}${r.pros&&r.pros[0]?`: ${lc(r.pros[0])}`:''}${r.cons&&r.cons[0]?`, but ${lc(r.cons[0])}`:''}.`;
   const same=ranked(c).filter(x=>x.available!==false&&x.fitPosition===r.fitPosition&&x.playerId!==p.id&&x.score>=r.score-12);
@@ -757,7 +797,7 @@ function renderDrawer(){
   return `<div class="scrim" data-act="close"></div>
   <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dn">
     <div class="dtop"><span class="over">Fit for ${esc(c.name)}</span><button class="x" data-act="close" aria-label="Close">${X}</button></div>
-    <div class="dh">${ring(r,96)}<div>${avatar(p,'div','width:56px;height:56px;margin-bottom:8px')}<div class="nm" id="dn">${esc(p.name)}</div><div class="note">${esc(r.fitPositionName)} · ${r.age??'?'} · ${esc(p.nationality||'')} · ${esc(p.club)}</div><div style="font-weight:600;font-size:13px">${esc(r.label)}</div></div></div>
+    <div class="dh">${avatar(p,'div','width:56px;height:56px')}<div style="flex:1;min-width:0"><div class="nm" id="dn">${esc(p.name)}</div><div class="note">${esc(r.fitPositionName)} · ${r.age??'?'} · ${esc(p.nationality||'')} · ${esc(p.club)}</div></div><div class="dring">${ring(r,72)}<span>${esc(r.label)}</span></div></div>
     <p style="margin:0;font-size:14px;line-height:21px">${esc(verdict)}</p>
     <div class="parts">${PART.map(x=>{const v=r.breakdown[x.k]||0;return `<div class="part"><div class="t"><b>${esc(x.name)} <span class="mut" style="font-weight:400">· ${x.w}%</span></b><span class="tn mut">${Math.round(v)} / 100</span></div><div class="b"><i style="width:${v}%;background:${x.color}"></i></div><p>${esc(evidence(c,r,x.k))}</p></div>`}).join('')}
       ${r.capped?`<p class="note" style="margin:0">Score capped at ${Math.round(r.score)} (it would be ${Math.round(r.uncappedScore)}) because ${r.capped==='noNeed'?'the club has no need at this position':r.capped==='overBudget'?'the fee is far beyond the budget':'he joined his club in the last year'}.</p>`:''}</div>
@@ -774,39 +814,53 @@ function renderDrawer(){
   </aside>`;
 }
 function renderSolo(){
-  const p=playerById[S.solo];if(!p)return '';
+  const p=playerById[S.solo];if(!p)return '';if(!p._det)needDetails([p.id]);
   const rs=TF.rankClubs(p,clubs,{limit:8});
   return `<div class="scrim" data-act="close"></div>
   <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="sn">
     <div class="dtop"><span class="over">Player</span><button class="x" data-act="close" aria-label="Close">${X}</button></div>
     <div class="dh">${avatar(p,'div','width:64px;height:64px;font-size:20px')}<div><div class="nm" id="sn">${esc(p.name)}</div><div class="note">${esc(POS_NAME[p.position])} · ${p.age??'?'} · ${esc(p.nationality||'')} · ${esc(p.club)}</div></div></div>
     <div><div class="over" style="margin-bottom:8px">Best clubs for him</div>${rs.length?clubList(rs,p.id):'<p class="note">Not enough data to score him.</p>'}<p class="note">Pick a club to see his full fit breakdown there.</p></div>
-    <div class="dact">${hlLink(p,'btn')}</div>
+    <div class="dact"><button class="btn pri" data-cmp-btn="${esc(p.id)}"${S.cmp.length>=3&&!S.cmp.includes(p.id)?' disabled':''}>${S.cmp.includes(p.id)?'Remove from compare':'Add to compare'}</button><button class="btn" data-pin="${esc(p.id)}" aria-pressed="${S.pins.has(p.id)}">${pinIcon(S.pins.has(p.id))}<span class="bl">${S.pins.has(p.id)?'Pinned':'Pin'}</span></button>${hlLink(p,'btn')}</div>
     <div>${statsGrid(p)}</div>
   </aside>`;
 }
 function renderCompare(){
-  const c=S.club,rs=S.club?S.cmp.map(id=>resultFor(c,id)).filter(Boolean):[];
-  if(rs.length<2)return `<div class="scrim" data-act="close"></div><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cmpT"><div class="dtop"><h2 id="cmpT">Compare players</h2><button class="x" data-act="close" aria-label="Close">${X}</button></div><p class="mut">${S.club?'Tick Compare on two or three player cards first.':'Pick a club, then tick Compare on two or three players.'}</p></div>`;
-  const row=(name,vals,fmt,better)=>{const ok=vals.filter(v=>v!=null);const best=better&&ok.length?(better==='hi'?Math.max(...ok):Math.min(...ok)):null;return `<tr><th scope="row">${name}</th>${vals.map(v=>`<td class="tn${best!=null&&v===best?' best':''}">${v==null?'–':fmt(v)}${best!=null&&v===best?' ✓':''}</td>`).join('')}</tr>`};
-  const ls=r=>r.player.lastSeason||{};
-  return `<div class="scrim" data-act="close"></div>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cmpT">
-    <div class="dtop"><h2 id="cmpT">Compare for ${esc(c.name)}</h2><button class="x" data-act="close" aria-label="Close">${X}</button></div>
+  const ps=S.cmp.map(id=>playerById[id]).filter(Boolean),c=S.view==='club'?S.club:null;
+  const head=t=>`<div class="scrim" data-act="close"></div><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cmpT"><div class="dtop"><h2 id="cmpT">${t}</h2><button class="x" data-act="close" aria-label="Close">${X}</button></div>`;
+  if(ps.length<2)return head('Compare players')+`<p class="mut">Pick two or three players with Compare on any player card, in the player panel, on the home sliders, or with "Compare pinned" in your shortlist. Your picks stay when you change club.</p></div>`;
+  needDetails(ps.map(p=>p.id));
+  const rs=c?ps.map(p=>p.clubId===c.id?null:resultFor(c,p.id)):ps.map(()=>null);
+  const win=(vals,better)=>{if(!better)return -1;const ok=vals.map((v,i)=>[v,i]).filter(x=>x[0]!=null);if(ok.length<2)return -1;const best=better==='hi'?Math.max(...ok.map(x=>x[0])):Math.min(...ok.map(x=>x[0]));const w=ok.filter(x=>x[0]===best);return w.length===1?w[0][1]:-1};
+  const row=(name,vals,fmt,better,extra)=>{const w=win(vals,better);return `<tr><th scope="row">${name}</th>${vals.map((v,i)=>`<td class="tn${i===w?' best':''}">${v==null?'–':fmt(v,i)}${i===w?'<span class="tick" aria-label="best"> ✓</span>':''}${extra?extra(i):''}</td>`).join('')}</tr>`};
+  const sec=t=>`<tr class="sec"><th colspan="${ps.length+1}" scope="colgroup">${t}</th></tr>`;
+  const ls=p=>p.lastSeason||{};
+  const p90=(p,k)=>{const l=ls(p);return l.minutes?Math.round((l[k]||0)/l.minutes*90*100)/100:null};
+  const bar=v=>`<span class="mb"><i style="width:${v}%"></i></span>`;
+  const flags=(p,r)=>{const f=[...((r&&r.riskFlags)||[]).map(x=>FLAG[x]).filter(Boolean)];if(!r){const y=p.contractUntil?+year(p.contractUntil):null;if(y&&y<=2027)f.push('Contract ends '+y)}return f.length?f.map(t=>`<span class="chip risk">${esc(t)}</span>`).join(' '):'<span class="mut">None</span>'};
+  const mini=p=>{const h=(p.marketValueHistory||[]).filter(x=>x&&x.value!=null).slice(-8);if(h.length<2)return p._det?'–':'<span class="mut">Loading…</span>';const W=110,H=28,mx=Math.max(...h.map(x=>x.value)),X=i=>2+i*(W-4)/(h.length-1),Y=v=>H-2-(v/(mx||1))*(H-4);return `<svg class="ms" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Value ${money(h[0].value)} in ${year(h[0].date)} to ${money(h[h.length-1].value)} in ${year(h[h.length-1].date)}"><path d="${h.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(x.value).toFixed(1)}`).join(' ')}"/></svg>`};
+  return head(c?`Compare for ${esc(c.name)}`:'Compare players')+`
+    <p class="note" style="margin:-8px 0 12px">${c?'Fit scores are out of 100 for this club.':'Open a club to see fit scores. '} A ✓ marks a clear best only, never a tie.</p>
     <div class="scroll"><table class="cmp">
-      <thead><tr><th></th>${rs.map(r=>`<th><div class="ch">${ring(r,52)}<div><b>${esc(r.player.name)}</b><div class="note">${esc(r.fitPositionName)} · ${esc(r.player.club)}</div></div></div></th>`).join('')}</tr></thead>
+      <thead><tr><th class="corner"><span class="sr">Measure</span></th>${ps.map((p,i)=>`<th scope="col"><div class="ch">${rs[i]?ring(rs[i],44):avatar(p,'div','width:44px;height:44px')}<div><b>${esc(p.name)}</b><div class="note">${esc(POS_NAME[p.position])} · ${esc(p.club)}</div><button class="ghost rm" data-cmp-btn="${esc(p.id)}" aria-label="Remove ${esc(p.name)} from compare">Remove</button></div></div></th>`).join('')}</tr></thead>
       <tbody>
-        ${row('Total fit',rs.map(r=>Math.round(r.score)),v=>v,'hi')}
-        ${PART.map(x=>row(`${esc(x.name)} (of 100)`,rs.map(r=>Math.round(r.breakdown[x.k]||0)),v=>v,'hi')).join('')}
-        ${row('Rating',rs.map(r=>r.rating!=null?Math.round(r.rating):null),v=>v,'hi')}
-        ${row('Estimated fee',rs.map(r=>r.estimatedFee),money,'lo')}
-        ${row('Market value',rs.map(r=>r.player.marketValue),money)}
-        ${row('Age',rs.map(r=>r.age),v=>v,'lo')}
-        ${row('Contract ends',rs.map(r=>r.player.contractUntil?+year(r.player.contractUntil):null),v=>v)}
-        ${row(`Goals ${esc(meta.statsSeason)}`,rs.map(r=>ls(r).goals??null),v=>v,'hi')}
-        ${row(`Assists ${esc(meta.statsSeason)}`,rs.map(r=>ls(r).assists??null),v=>v,'hi')}
-        ${row('League minutes',rs.map(r=>ls(r).leagueMinutesShare!=null?Math.round(ls(r).leagueMinutesShare*100):null),v=>v+'%','hi')}
+        ${c?sec('Fit')+row('Total fit',rs.map(r=>r?Math.round(r.score):null),v=>v,'hi')+PART.map(x=>row(esc(x.name),rs.map(r=>r?Math.round(r.breakdown[x.k]||0):null),v=>v+bar(v),'hi')).join(''):''}
+        ${sec('Price')}
+        ${c?row('Est. fee',rs.map(r=>r?r.estimatedFee:null),money,'lo'):''}
+        ${row('Value',ps.map(p=>p.marketValue),money)}
+        <tr><th scope="row">Value trend</th>${ps.map(p=>`<td>${mini(p)}</td>`).join('')}</tr>
+        ${row('Contract',ps.map(p=>p.contractUntil?+year(p.contractUntil):null),v=>v)}
+        ${sec('Player')}
+        ${row('Age',ps.map(p=>p.age??null),v=>v)}
+        ${row('Rating',ps.map(p=>p.rating!=null?Math.round(p.rating):null),v=>v,'hi')}
+        <tr><th scope="row">Flags</th>${ps.map((p,i)=>`<td class="fl">${flags(p,rs[i])}</td>`).join('')}</tr>
+        ${sec(esc(meta.statsSeason)+' season')}
+        ${row('Minutes',ps.map(p=>ls(p).minutes??null),v=>v.toLocaleString(),'hi')}
+        ${row('League mins',ps.map(p=>ls(p).leagueMinutesShare!=null?Math.round(ls(p).leagueMinutesShare*100):null),v=>v+'%','hi')}
+        ${row('Goals / 90',ps.map(p=>p90(p,'goals')),(v,i)=>v.toFixed(2)+`<span class="mut sm"> (${ls(ps[i]).goals??0})</span>`,'hi')}
+        ${row('Assists / 90',ps.map(p=>p90(p,'assists')),(v,i)=>v.toFixed(2)+`<span class="mut sm"> (${ls(ps[i]).assists??0})</span>`,'hi')}
       </tbody></table></div>
+    <div class="dact" style="margin-top:16px"><button class="btn" data-act="sharecmp">Copy link to this comparison</button><span class="note" id="cmpMsg" aria-live="polite"></span></div>
   </div>`;
 }
 function renderMethod(){
@@ -824,19 +878,21 @@ function renderMethod(){
     <h2 style="margin-top:28px">Labels and caps</h2>
     <p>${TF.LABEL_BANDS.map(([n,l])=>`${l} from ${n}`).join(', ')}. A position the club doesn't need is capped at 25, a fee of 150% of the budget or more at 35, and a recent signing at 30.</p>
     <h2 style="margin-top:28px">Data</h2>
-    <p>${clubs.length} clubs in ${meta.leagues.length} leagues and ${players.length.toLocaleString()} players, ${esc(meta.seasonLabel)} squads. Data updated ${esc(dateLabel(meta.updatedAt))}.</p>
+    <p>${clubs.length} clubs in ${meta.leagues.length} leagues and ${(meta.playerCount||players.length).toLocaleString()} players, ${esc(meta.seasonLabel)} squads. Data updated ${esc(dateLabel(meta.updatedAt))}.</p>
     <ul style="max-width:68ch">${meta.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>: ${esc(s.use)}</li>`).join('')}</ul>
     <p>${esc(meta.notes)} There are no wages, injuries or detailed match stats in the free data.</p>
   </section>`;
 }
+const shortName=p=>{if(!p)return '';const w=p.name.split(' ');return w.length<2?p.name:w[0][0]+'. '+w.slice(1).join(' ')};
 function renderTray(){
   const pins=[...S.pins].map(id=>playerById[id]).filter(Boolean);
-  const names=S.cmp.map(id=>playerById[id]?.name.split(' ').slice(-1)[0]);
+  const names=S.cmp.map(id=>shortName(playerById[id])).filter(Boolean);
+  document.body.classList.toggle('notray',!pins.length&&!S.cmp.length);
   tray.innerHTML=`${S.trayOpen&&pins.length?`<div class="tlist"><div class="wrap"><ul>${pins.map(p=>{const r=S.club&&p.clubId!==S.club.id?resultFor(S.club,p.id):null;return `<li>${avatar(p,'div','width:32px;height:32px;font-size:12px')}<span class="grow"><b>${esc(p.name)}</b> <span class="note">${esc(POS_NAME[p.position])} · ${esc(p.club)}</span></span>${r?`<span class="tn" style="font-weight:600">${Math.round(r.score)} fit</span><button class="tbtn" data-open="${esc(p.id)}">Open</button>`:''}<button class="tbtn" data-pin="${esc(p.id)}" aria-label="Unpin ${esc(p.name)}">Remove</button></li>`}).join('')}</ul></div></div>`:''}
   <div class="wrap">
     <button class="tbtn" data-act="tray" aria-expanded="${S.trayOpen}" style="height:40px">${pinIcon(pins.length>0)} Shortlist (${pins.length})</button>
-    <span class="sum">${S.cmp.length?`Comparing ${esc(names.join(', '))}${S.cmp.length<2?' (pick one more)':''}`:pins.length?'':'<span class="mut">Pin players to keep a shortlist across clubs.</span>'}</span>
-    ${S.cmp.length?`<button class="btn" data-act="clearcmp" style="border:0;color:var(--muted)">Clear</button><button class="btn pri" data-act="compare"${S.cmp.length<2?' disabled':''}>Compare ${S.cmp.length} player${S.cmp.length>1?'s':''}</button>`:''}
+    <span class="sum">${S.cmp.length?`Comparing ${names.length===S.cmp.length?esc(names.join(', ')):S.cmp.length+' players'}${S.cmp.length<2?' (pick one more)':''}${S.cmp.length>=3?'<span class="mut tfull">3 of 3 selected. Remove one to add another.</span>':''}`:''}</span>
+    ${!S.cmp.length&&pins.length>=2?`<button class="btn" data-act="cmppins">Compare pinned</button>`:''}${S.cmp.length?`<button class="btn" data-act="clearcmp" style="border:0;color:var(--muted)">Clear</button><button class="btn pri" data-act="compare"${S.cmp.length<2?' disabled':''}>Compare ${S.cmp.length} player${S.cmp.length>1?'s':''}</button>`:''}
   </div>`;
 }
 let starsPause=0;
@@ -855,19 +911,29 @@ function render(){
   enter(app);renderLayer();renderTray();
 }
 function renderLayer(){
-  const was=!!layer.innerHTML;
+  const was=!!layer.innerHTML,sc=$('.drawer,.modal .scroll,.modal',layer),st=sc?sc.scrollTop:0;
   layer.innerHTML=S.view==='club'&&S.drawer?renderDrawer():S.modal?renderCompare():S.solo?renderSolo():'';
   document.body.style.overflow=layer.innerHTML?'hidden':'';
+  if(was&&layer.innerHTML){const n=$('.drawer,.modal .scroll,.modal',layer);if(n)n.scrollTop=st}
   if(layer.innerHTML&&!was){enter(layer);const x=$('.x',layer);x&&x.focus()}
   if(!layer.innerHTML&&was&&lastFocus&&document.contains(lastFocus))lastFocus.focus();
 }
 
 /* ---------- events ---------- */
 function togglePin(id){S.pins.has(id)?S.pins.delete(id):S.pins.add(id);store.set('tf-pins',[...S.pins])}
-function toggleCmp(id){S.cmp=S.cmp.includes(id)?S.cmp.filter(x=>x!==id):S.cmp.length<3?[...S.cmp,id]:S.cmp}
+function toggleCmp(id){S.cmp=S.cmp.includes(id)?S.cmp.filter(x=>x!==id):S.cmp.length<3?[...S.cmp,id]:S.cmp;saveCmp()}
 function openPlayer(id,from){lastFocus=from||document.activeElement;S.modal=false;S.solo=null;history.replaceState(null,'','#'+S.club.id+'--'+id);S.drawer=id;renderLayer()}
-function closeLayer(){S.modal=false;if(S.solo){S.solo=null;history.replaceState(null,'',S.view==='club'?'#'+S.club.id:S.view==='method'?'#method':location.pathname+location.search);renderLayer();return}if(S.drawer){S.drawer=null;history.replaceState(null,'','#'+S.club.id)}renderLayer()}
-function refresh(){if(S.view==='club')renderClub();renderLayer();renderTray()}
+const baseHash=()=>S.view==='club'&&S.club?'#'+S.club.id:S.view==='method'?'#method':location.pathname+location.search;
+const saveCmp=()=>store.set('tf-cmp',S.cmp);
+function openCompare(){S.drawer=null;S.solo=null;S.modal=true;history.replaceState(null,'',(S.view==='club'&&S.club?'#'+S.club.id+'--':'#')+'compare--'+S.cmp.join(','));renderLayer()}
+function closeLayer(){if(S.modal){S.modal=false;history.replaceState(null,'',baseHash());renderLayer();return}if(S.solo){S.solo=null;history.replaceState(null,'',S.view==='club'?'#'+S.club.id:S.view==='method'?'#method':location.pathname+location.search);renderLayer();return}if(S.drawer){S.drawer=null;history.replaceState(null,'','#'+S.club.id)}renderLayer()}
+function syncUI(){
+  document.querySelectorAll('[data-cmp]').forEach(i=>{const on=S.cmp.includes(i.dataset.cmp),full=S.cmp.length>=3&&!on;i.checked=on;i.disabled=full;const l=i.closest('.cmpl');if(l){l.classList.toggle('on',on);l.classList.toggle('dis',full);l.title=full?'You can compare up to 3 players':''}const cd=i.closest('.card');cd&&cd.classList.toggle('cmp',on)});
+  document.querySelectorAll('[data-cmp-btn]').forEach(b=>{const id=b.dataset.cmpBtn,on=S.cmp.includes(id),full=S.cmp.length>=3&&!on;b.disabled=full;b.title=full?'You can compare up to 3 players':'';const l=b.querySelector('.bl');(l||b).textContent=on?'Remove from compare':'Add to compare'});
+  document.querySelectorAll('#app [data-pin],#layer [data-pin]').forEach(b=>{const pin=S.pins.has(b.dataset.pin);b.setAttribute('aria-pressed',pin);b.innerHTML=pinIcon(pin)+`<span class="bl">${pin?'Pinned':'Pin'}</span>`});
+  renderTray();
+}
+function refresh(){syncUI()}
 document.addEventListener('click',e=>{
   const t=e.target;
   const club=t.closest('[data-club]');if(club&&club.tagName==='BUTTON'){go(club.dataset.club);return}
@@ -879,25 +945,28 @@ document.addEventListener('click',e=>{
   const co=t.closest('[data-club-open]');if(co){S.solo=null;S.drawer=null;layer.innerHTML='';document.body.style.overflow='';go(co.dataset.clubOpen);return}
   const open=t.closest('[data-open]');if(open&&S.club){openPlayer(open.dataset.open,open);return}
   const pin=t.closest('[data-pin]');if(pin){togglePin(pin.dataset.pin);refresh();return}
-  const cb=t.closest('[data-cmp-btn]');if(cb){toggleCmp(cb.dataset.cmpBtn);refresh();return}
+  const cb=t.closest('[data-cmp-btn]');if(cb){toggleCmp(cb.dataset.cmpBtn);if(S.modal){openCompare();return}refresh();return}
   const act=t.closest('[data-act]');if(!act)return;
   const a=act.dataset.act;
   if(a==='close')closeLayer();
   else if(a==='reset'){S.f=FDEF();renderClub();enterList()}
   else if(a==='more'){S.shown=(S.shown||SHOW)+SHOW;renderClub()}
+  else if(a==='weak'){S.f.weak=true;renderClub()}
   else if(a==='clearpos'){S.f.pos=null;renderClub();enterList()}
   else if(a==='filters'){S.fOpen=!S.fOpen;renderClub()}
-  else if(a==='menucompare'){e.preventDefault();$('#menu').hidden=true;lastFocus=$('#menuBtn');S.drawer=null;S.solo=null;S.modal=true;renderLayer()}
+  else if(a==='menucompare'){e.preventDefault();$('#menu').hidden=true;lastFocus=$('#menuBtn');openCompare()}
   else if(a==='tray'){S.trayOpen=!S.trayOpen;renderTray()}
-  else if(a==='clearcmp'){S.cmp=[];refresh()}
-  else if(a==='compare'){lastFocus=act;S.drawer=null;S.modal=true;renderLayer()}
+  else if(a==='clearcmp'){S.cmp=[];saveCmp();refresh()}
+  else if(a==='cmppins'){S.cmp=[...S.pins].filter(id=>playerById[id]).slice(0,3);saveCmp();lastFocus=act;openCompare()}
+  else if(a==='compare'){lastFocus=act;openCompare()}
+  else if(a==='sharecmp'){const u=location.href;const m=$('#cmpMsg');navigator.clipboard?.writeText(u).then(()=>m.textContent='Link copied.',()=>m.textContent='Copy was blocked. Link: '+u)}
   else if(a==='share'){const u=location.href;const m=$('#shareMsg');navigator.clipboard?.writeText(u).then(()=>m.textContent='Link copied.',()=>m.textContent='Copy was blocked. Link: '+u)}
 });
 $('#searchBtn').addEventListener('click',()=>{const r=$('#topSearch');r.classList.add('open');$('input',r).focus()});
 $('#menuBtn').addEventListener('click',e=>{const m=$('#menu'),o=m.hidden;m.hidden=!o;e.currentTarget.setAttribute('aria-expanded',o)});
 document.addEventListener('click',e=>{if(!e.target.closest('.menuw')){$('#menu').hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}});
 addEventListener('hashchange',()=>{$('#menu').hidden=true});
-$('#navCompare').addEventListener('click',e=>{e.preventDefault();lastFocus=e.currentTarget;S.drawer=null;S.solo=null;S.modal=true;renderLayer()});
+$('#navCompare').addEventListener('click',e=>{e.preventDefault();lastFocus=e.currentTarget;openCompare()});
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.cmp){toggleCmp(t.dataset.cmp);refresh()}
@@ -911,6 +980,10 @@ document.addEventListener('input',e=>{
   if(t.id==='fee'){S.f.fee=+t.value;$('#feeOut').textContent=money(+t.value)}
   if(t.id==='age'){S.f.age=+t.value;$('#ageOut').textContent=+t.value>=40?'Any':t.value}
 });
+let swY=null;
+layer.addEventListener('touchstart',e=>{const d=e.target.closest('.drawer,.modal');swY=d&&d.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+layer.addEventListener('touchmove',e=>{if(swY==null)return;const dy=e.touches[0].clientY-swY,d=$('.drawer,.modal',layer);if(d&&dy>0&&innerWidth<640){d.style.transform=`translateY(${Math.min(dy,200)}px)`;d.style.transition='none'}},{passive:true});
+layer.addEventListener('touchend',e=>{if(swY==null)return;const d=$('.drawer,.modal',layer),dy=(e.changedTouches[0].clientY-swY);swY=null;if(!d)return;if(dy>90&&innerWidth<640){closeLayer()}else{d.style.transition='transform .2s';d.style.transform=''}});
 document.addEventListener('keydown',e=>{
   if(!layer.innerHTML)return;
   if(e.key==='Escape'){closeLayer();return}
@@ -919,7 +992,7 @@ document.addEventListener('keydown',e=>{
     else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}
 });
 route();
-}
+})();
 
 </script>
 </body>
