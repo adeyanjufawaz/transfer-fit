@@ -1,0 +1,33 @@
+# Rebuilds data.json and data.js every morning and commits them if anything changed.
+# Setup: in the GitHub repo, Settings > Secrets and variables > Actions > New repository secret,
+# name FOOTBALL_DATA_KEY, value = your free football-data.org key.
+name: Refresh transfer data
+on:
+  schedule:
+    - cron: '0 5 * * *'   # 06:00 in Lagos
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: refresh/.cache
+          key: tm-cache-${{ github.run_id }}
+          restore-keys: tm-cache-
+      - run: node refresh/refresh.js .
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+      - name: Commit if changed
+        run: |
+          git config user.name "data-refresh-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data.json data.js
+          git diff --cached --quiet || git commit -m "Refresh transfer data $(date -u +%F)"
+          git push

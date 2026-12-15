@@ -1,0 +1,22 @@
+{
+  "_about": "Hand-set club details the free data can't provide. Keys are club ids from data.json. Any field here overrides the derived value. style weights are 0-1 and are shown on the site but not scored, because the free data has no tactical stats.",
+  "arsenal":        { "aliases": ["Gunners"], "style": { "possession": 0.8, "pressing": 0.8, "counter": 0.4, "direct": 0.3 }, "transferBudget": 120 },
+  "man-city":       { "aliases": ["Man City", "City"], "style": { "possession": 1.0, "pressing": 0.8, "counter": 0.3, "direct": 0.1 }, "transferBudget": 150 },
+  "liverpool":      { "aliases": ["LFC", "Reds"], "style": { "possession": 0.7, "pressing": 0.9, "counter": 0.6, "direct": 0.3 }, "transferBudget": 130 },
+  "chelsea":        { "aliases": ["Blues"], "style": { "possession": 0.8, "pressing": 0.7, "counter": 0.5, "direct": 0.3 }, "transferBudget": 100, "preferredAgeRange": [18, 25] },
+  "man-united":     { "aliases": ["Man Utd", "Man United", "MUFC", "United"], "style": { "possession": 0.5, "pressing": 0.6, "counter": 0.7, "direct": 0.5 }, "transferBudget": 90 },
+  "tottenham":      { "aliases": ["Spurs", "Tottenham Hotspur"], "style": { "possession": 0.6, "pressing": 0.7, "counter": 0.6, "direct": 0.4 }, "transferBudget": 80 },
+  "newcastle":      { "aliases": ["Magpies", "NUFC"], "style": { "possession": 0.5, "pressing": 0.8, "counter": 0.7, "direct": 0.5 }, "transferBudget": 70 },
+  "aston-villa":    { "aliases": ["Villa"], "style": { "possession": 0.6, "pressing": 0.6, "counter": 0.7, "direct": 0.4 }, "transferBudget": 60 },
+  "real-madrid":    { "aliases": ["Madrid", "Real"], "style": { "possession": 0.7, "pressing": 0.6, "counter": 0.8, "direct": 0.3 }, "transferBudget": 150 },
+  "barca":          { "aliases": ["Barcelona", "FC Barcelona", "Barça"], "style": { "possession": 1.0, "pressing": 0.9, "counter": 0.3, "direct": 0.1 }, "transferBudget": 50, "preferredAgeRange": [18, 26] },
+  "atleti":         { "aliases": ["Atlético Madrid", "Atletico", "Atleti"], "style": { "possession": 0.4, "pressing": 0.7, "counter": 0.8, "direct": 0.5 } },
+  "bayern":         { "aliases": ["Bayern Munich", "FC Bayern"], "style": { "possession": 0.9, "pressing": 0.8, "counter": 0.4, "direct": 0.2 }, "transferBudget": 100 },
+  "dortmund":       { "aliases": ["BVB", "Borussia Dortmund"], "style": { "possession": 0.6, "pressing": 0.7, "counter": 0.8, "direct": 0.4 }, "transferBudget": 60, "preferredAgeRange": [18, 25] },
+  "leverkusen":     { "aliases": ["Bayer Leverkusen", "Bayer 04"], "style": { "possession": 0.8, "pressing": 0.8, "counter": 0.6, "direct": 0.2 } },
+  "psg":            { "aliases": ["Paris", "Paris Saint-Germain", "Paris SG"], "style": { "possession": 0.9, "pressing": 0.9, "counter": 0.5, "direct": 0.2 }, "transferBudget": 120, "preferredAgeRange": [18, 25] },
+  "inter":          { "aliases": ["Inter Milan", "Internazionale"], "style": { "possession": 0.6, "pressing": 0.6, "counter": 0.6, "direct": 0.5 }, "transferBudget": 70 },
+  "juventus":       { "aliases": ["Juve"], "style": { "possession": 0.6, "pressing": 0.6, "counter": 0.5, "direct": 0.5 }, "transferBudget": 60 },
+  "milan":          { "aliases": ["AC Milan", "Milan"], "style": { "possession": 0.6, "pressing": 0.6, "counter": 0.7, "direct": 0.4 }, "transferBudget": 70 },
+  "napoli":         { "aliases": ["SSC Napoli"], "style": { "possession": 0.7, "pressing": 0.7, "counter": 0.5, "direct": 0.4 } }
+}
