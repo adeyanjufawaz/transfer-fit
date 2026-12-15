@@ -301,6 +301,15 @@ body.notray{padding-bottom:24px}body.notray .tray{display:none}
 .swc.good li b::before{content:"+";font-weight:700;color:var(--accent)}.swc.bad li b::before{content:"−";font-weight:700;color:var(--muted)}
 .swc .note{margin:8px 0 0}
 @media(max-width:400px){.sw{grid-template-columns:1fr}}
+.brief{border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:28px}
+.bhd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.bhd h2{margin:0}
+.bwhy{margin:12px 0 4px;font-size:15px;font-weight:500}
+.blist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.brow{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface-2);border:0;border-radius:10px;padding:10px 12px;color:var(--text);cursor:pointer}
+.brow:hover{outline:1px solid var(--border)}
+.bmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.bmain b{font-weight:600}
+.bcs{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px}.bc{font-size:12px}.bc.y{color:var(--text)}.bc.n{color:var(--muted)}
+@media(max-width:639px){.brief{padding:14px}.bcs{gap:2px 8px}}
 /* motion */
 @media(prefers-reduced-motion:no-preference){
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}@keyframes halo{0%,100%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 12%,transparent)}50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--accent) 4%,transparent)}}
@@ -595,7 +604,7 @@ function route(){
   if(h==='method'){S.view='method';S.drawer=null}
   else if(h.startsWith('player-')&&playerById[h.slice(7)]){if(S.view!=='club'||!S.club)S.view=S.view==='method'?'method':'home';S.drawer=null;S.solo=h.slice(7);render();return}
   else if(clubById[cid]){
-    if(!S.club||S.club.id!==cid){S.club=clubById[cid];S.f=FDEF();
+    if(!S.club||S.club.id!==cid){S.club=clubById[cid];S.f=FDEF();S.brief=0;
       S.recent=[cid,...S.recent.filter(x=>x!==cid)].slice(0,5);store.set('tf-recent',S.recent)}
     S.view='club';S.drawer=pid&&playerById[pid]?pid:null;
   } else {S.view='home';S.drawer=null}
@@ -642,6 +651,43 @@ let WEAKN=0;
 function activeFilters(){const f=S.f;return (f.fee!=null?1:0)+(f.age<40?1:0)+(f.league?1:0)+(f.sort!=='fit'?1:0)+(f.recent?1:0)}
 let CUR=[],SHARED=[];
 const SHOW=40;
+/* ---------- scout briefs: what each top need calls for, built from style and the current starters ---------- */
+const STARTERS={GK:1,CB:2,FB:2,DM:1,CM:2,AM:1,W:2,ST:1};
+function briefsFor(c){
+  const st=c.style||{},pos=Object.entries(c.needs).filter(([,v])=>v>=0.2).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  if(!pos.length)pos.push(Object.entries(c.needs).sort((a,b)=>b[1]-a[1])[0][0]);
+  return pos.map(P=>{
+    const depth=(c.depth&&c.depth[P]||[]).map(id=>playerById[id]).filter(Boolean),n=STARTERS[P]||1,starters=depth.slice(0,n);
+    const weak=c.weakestStarter&&c.weakestStarter[P],partner=n>1?starters.find(x=>!weak||x.id!==weak.id):null;
+    const crit=[],why=[],tr=[];
+    const add=(label,test,proxy)=>crit.push({label,test,proxy});
+    if(partner&&P==='CB'&&partner.preferredFoot&&partner.preferredFoot!=='both'){const want=partner.preferredFoot==='right'?'left':'right';add(`${want[0].toUpperCase()+want.slice(1)}-footed`,p=>p.preferredFoot===want||p.preferredFoot==='both');why.push(`a ${want}-footed partner for ${partner.name}`)}
+    else if(partner&&(P==='FB'||P==='W')&&partner.side){const want=partner.side==='L'?'R':'L';add(want==='L'?'Plays on the left':'Plays on the right',p=>!p.side||p.side===want);why.push(`a ${want==='L'?'left':'right'}-sided ${lc(POS_NAME[P])} next to ${partner.name}`)}
+    else if(weak)why.push(`an upgrade on ${weak.name} (rated ${Math.round(weak.rating)})`);
+    if(weak)add(`Better than ${weak.name}`,p=>p.rating!=null&&p.rating>weak.rating+1);
+    const highLine=(st.pressing||0)>=0.7;
+    if(highLine&&['CB','FB','DM'].includes(P)){add('Age 27 or under',p=>p.age!=null&&p.age<=27,'for pace to defend a high line');tr.push('the pace to defend a high line')}
+    else if((st.pressing||0)>=0.7){add('Age 28 or under',p=>p.age!=null&&p.age<=28,'for the energy to press');tr.push('the legs to press')}
+    if((st.possession||0)>=0.7&&P!=='ST')tr.push('comfort on the ball');
+    if(['CB','GK'].includes(P)||(P==='ST'&&(st.direct||0)>=0.5)){const h=P==='ST'?184:187;add(`${h} cm or taller`,p=>p.heightCm!=null&&p.heightCm>=h,'for aerial strength');tr.push('strength in the air')}
+    add(`Fee within ${money(c.transferBudget)}`,null);
+    add('Regular starter last season',p=>p.lastSeason&&p.lastSeason.leagueMinutesShare>=0.6);
+    const pool=ranked(c).filter(x=>x.available!==false&&(x.fitPosition===P||x.player.position===P));
+    const scored=pool.map(x=>{const hits=crit.map(k=>k.test?k.test(x.player):x.estimatedFee<=c.transferBudget);return {x,hits,n:hits.filter(Boolean).length}});
+    scored.sort((a,b)=>b.n-a.n||b.x.score-a.x.score);
+    return {P,why,tr,crit,top:scored.slice(0,5),weak,partner};
+  });
+}
+function renderBrief(c){
+  const bs=briefsFor(c);if(!bs.length)return '';const i=Math.min(S.brief||0,bs.length-1),b=bs[i];
+  const tick=(ok,l)=>`<span class="bc ${ok?'y':'n'}">${ok?'✓':'✗'} ${esc(l)}</span>`;
+  return `<section class="brief" aria-labelledby="sbh">
+    <div class="bhd"><h2 id="sbh">Scout brief</h2>${bs.length>1?`<div class="tabs" role="group" aria-label="Brief position">${bs.map((x,j)=>`<button data-brief="${j}" aria-pressed="${j===i}">${esc(POS_NAME[x.P])}</button>`).join('')}</div>`:''}</div>
+    <p class="bwhy">${esc(c.name)} need ${esc(b.why.length?b.why.join(' and '):'more depth at '+lc(POS_NAME[b.P]))}${b.tr.length?', with '+esc(b.tr.length>1?b.tr.slice(0,-1).join(', ')+' and '+b.tr[b.tr.length-1]:b.tr[0]):''}.</p>
+    <p class="note">Checked against the data: ${b.crit.map(k=>esc(k.label)+(k.proxy?` (${esc(k.proxy)})`:'')).join(' · ')}.${(c.style&&c.style.possession>=0.7&&b.P!=='ST')?' Passing quality is not in the free data, so check it on video.':''}</p>
+    <ol class="blist">${b.top.map(({x,hits})=>`<li><button class="brow" data-open="${esc(x.playerId)}">${avatar(x.player,'span','width:40px;height:40px;font-size:13px')}<span class="bmain"><b>${esc(x.player.name)}</b><span class="note">${x.age??'?'} · ${esc(x.player.club)} · ${money(x.estimatedFee)} fee${x.player.heightCm?' · '+x.player.heightCm+' cm':''}${x.player.preferredFoot?' · '+esc(x.player.preferredFoot)+' foot':''}</span><span class="bcs">${b.crit.map((k,j)=>tick(hits[j],k.label)).join('')}</span></span>${ring(x,44)}</button></li>`).join('')}</ol>
+  </section>`;
+}
 function renderClub(){
   const c=S.club,f=S.f;
   const needs=Object.entries(c.needs).sort((a,b)=>b[1]-a[1]);
@@ -682,6 +728,7 @@ function renderClub(){
       <div class="budget">Budget: up to <b>${money(c.transferBudget)}</b> (${esc(c.budgetSource)}). Prefers ages ${esc(c.preferredAgeRange.join(' to '))}.</div>
     </aside>
     <section aria-labelledby="rp">
+      ${renderBrief(c)}
       <div class="lhead">
         <h2 id="rp">Recommended players</h2>
         <span class="tn mut" style="font-size:13px">${f.weak?`${list.length} player${list.length===1?'':'s'}`:`${list.length} good option${list.length===1?'':'s'}`} · sorted by ${sortName}${f.pos?` · ${esc(POS_NAME[f.pos])} <button class="ghost" data-act="clearpos" style="min-height:0;font-size:13px">Clear</button>`:''}</span>
@@ -983,6 +1030,7 @@ document.addEventListener('click',e=>{
   const club=t.closest('[data-club]');if(club&&club.tagName==='BUTTON'){go(club.dataset.club);return}
   const sl=t.closest('[data-slide]');if(sl){const tr=document.getElementById(sl.dataset.track);tr&&tr.scrollBy({left:+sl.dataset.slide*(tr.querySelector('.star').offsetWidth+16),behavior:RM.matches?'auto':'smooth'});starsPause=Date.now()+15000;return}
   const so=t.closest('[data-solo]');if(so){lastFocus=so;go('player-'+so.dataset.solo);return}
+  const bf=t.closest('[data-brief]');if(bf){S.brief=+bf.dataset.brief;const y=scrollY;renderClub();scrollTo(0,y);const n=$(`[data-brief="${bf.dataset.brief}"]`,app);n&&n.focus();return}
   const tab=t.closest('[data-tab]');if(tab){S.tab=tab.dataset.tab;renderHome();enter($('.tiles',app));return}
   const grp=t.closest('[data-grp]');if(grp){S.f.grp=grp.dataset.grp;S.f.pos=null;S.shown=SHOW;renderClub();enterList();return}
   const pos=t.closest('[data-pos]');if(pos){const p=pos.dataset.pos;S.f.pos=S.f.pos===p?null:p;S.shown=SHOW;renderClub();enterList();const n=$(`[data-pos="${p}"]`,app);n&&n.focus();return}
