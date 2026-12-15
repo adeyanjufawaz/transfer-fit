@@ -156,7 +156,7 @@ select{height:44px;background:var(--surface);border:1px solid var(--border);bord
 .sbar{flex:1;display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--surface-2);gap:2px}
 .flabel{font-size:11px;font-weight:600;color:var(--text);text-align:center;white-space:nowrap}
 .rcol{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none;width:84px}
-.c3 .chips{flex:1}
+.c3 .chips{flex:1 1 260px;min-width:0}.acts{margin-left:auto}
 .acts{margin-left:auto;display:flex;gap:6px;align-items:center}
 .tbtn{height:32px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid var(--border);background:transparent;display:inline-flex;align-items:center;gap:6px}
 .tbtn[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:transparent}
@@ -239,6 +239,20 @@ table.cmp th[scope=row]{color:var(--muted);font-weight:500;font-size:13px}
 @media(max-width:400px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.prof{grid-template-columns:1fr}}
 .av .pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;opacity:0;transition:opacity .3s}.av.img .pi{opacity:1}.av.img{background:var(--surface-2)}
 .crest .ci{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;opacity:0;transition:opacity .3s}.crest.img{background:#fff;color:transparent;border-color:var(--border)}.crest.img .ci{opacity:1}
+.lg{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:4px;flex:none;position:relative;overflow:hidden;vertical-align:middle}.lg:not(.img){width:0!important;visibility:hidden}.lg .li{width:86%;height:86%;object-fit:contain}
+.tabs button{display:inline-flex;align-items:center;gap:6px}.lgo{display:flex;align-items:center;gap:6px}
+.stars{margin:8px 0 56px}.shd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}.shd h2{margin:0 0 4px}.shd p{margin:0;font-size:14px;max-width:60ch}
+.sarrows{display:flex;gap:8px;flex:none}.sarrows .x{font-size:22px;line-height:1}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,320px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 12px}.track::-webkit-scrollbar{display:none}
+.star{scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
+.stop{display:flex;gap:14px;align-items:center}.stop .rank{display:block;font-size:12px;color:var(--muted);font-weight:600}.snm{display:block;font:700 17px var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stop .note{display:flex;align-items:center;gap:6px}
+.crest.s{width:18px;height:18px;font-size:7px;border-radius:5px}
+.sline{margin:0;font-size:14px;line-height:21px;flex:1}
+.rise{display:flex;flex-direction:column;gap:2px}.up{font:700 16px var(--head);color:var(--f1)}
+.sact{display:flex;gap:8px;flex-wrap:wrap}
+a.tbtn{color:var(--text)}a.tbtn,a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.hl svg{flex:none}
+@media(max-width:639px){.track{grid-auto-columns:84%}.sarrows{display:none}}
 /* motion */
 @media(prefers-reduced-motion:no-preference){
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -253,7 +267,7 @@ table.cmp th[scope=row]{color:var(--muted);font-weight:500;font-size:13px}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--risk) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
 [data-enter] .hero>*,[data-enter] .chead,[data-enter] .rail,[data-enter] .lhead,[data-enter] .method>*{animation:up .5s cubic-bezier(.2,.7,.2,1) backwards}
 [data-enter] .chead{animation-delay:0s}[data-enter] .rail{animation-delay:.06s}[data-enter] .lhead{animation-delay:.1s}
-[data-enter] .tile,[data-enter] .list>.card,.list[data-enter]>.card,.tiles[data-enter]>.tile,[data-enter] .need,[data-enter] .mrow{animation:up .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms + .12s)}
+[data-enter] .star,[data-enter] .tile,[data-enter] .list>.card,.list[data-enter]>.card,.tiles[data-enter]>.tile,[data-enter] .need,[data-enter] .mrow{animation:up .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms + .12s)}
 [data-enter] .dot{animation:dotin .4s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0)*35ms + .15s)}
 [data-enter] .ring circle.v,#layer[data-enter] .ring circle.v{animation:ringin .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:.2s}
 [data-enter] .sbar{animation:wipe .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms + .25s)}
@@ -355,8 +369,47 @@ function crestColors(c){
   return [bg,fg||(lum(bg)>.6?'#111':'#fff')];
 }
 const crestTxt=c=>(c.tla||initials(c.name)).slice(0,3).toUpperCase();
-const IMG=(u,cls)=>u&&/^https:\/\//.test(u)?`<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('img')" onerror="this.remove()">`:'';
+const IMG=(u,cls,eager)=>u&&/^https:\/\//.test(u)?`<img class="${cls}" src="${esc(u)}" alt=""${eager?'':' loading="lazy"'} decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('img')" onerror="this.remove()">`:'';
 const crest=(c,cls='')=>{const k=crestColors(c);return `<span class="crest ${cls}" aria-hidden="true"${k?` style="--cb:${k[0]};--cf:${k[1]}"`:''}>${esc(crestTxt(c))}${IMG(c.crest,'ci')}</span>`};
+const LCODE={'Premier League':'PL','La Liga':'PD','Bundesliga':'BL1','Serie A':'SA','Ligue 1':'FL1','Primeira Liga':'PPL','Eredivisie':'DED'};
+const lgLogo=(l,size=18)=>LCODE[l]?`<span class="lg" style="width:${size}px;height:${size}px" aria-hidden="true">${IMG('https://crests.football-data.org/'+LCODE[l]+'.png','li',1)}</span>`:'';
+const PLAY='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+const hlUrl=p=>'https://www.youtube.com/results?search_query='+encodeURIComponent(`${p.name} ${p.club||''} highlights`);
+const hlLink=(p,cls='tbtn')=>`<a class="${cls} hl" href="${hlUrl(p)}" target="_blank" rel="noopener" aria-label="Watch ${esc(p.name)} highlights on YouTube (opens in a new tab)">${PLAY}Highlights</a>`;
+const MON=d=>{try{return new Date(d).toLocaleDateString(undefined,{month:'short',year:'numeric'})}catch(e){return d}};
+let STARS=null;
+function risingStars(){
+  if(STARS)return STARS;
+  const out=[];
+  for(const p of players){
+    const h=p.marketValueHistory,ls=p.lastSeason;
+    if(p.age==null||p.age>21||!h||h.length<2||!ls||!(ls.minutes>=900))continue;
+    const a=h[h.length-2],b=h[h.length-1];if(!(b.value>a.value))continue;
+    const rise=b.value-a.value,pct=rise/Math.max(a.value,1);
+    out.push({p,a,b,rise,pct,score:rise*0.6+Math.min(pct,3)*10+ls.minutes/600});
+  }
+  STARS=out.sort((x,y)=>y.score-x.score).slice(0,12);return STARS;
+}
+function starLine(x){
+  const p=x.p,ls=p.lastSeason,pos=p.detailedPosition||POS_NAME[p.position];
+  const gk=p.position==='GK';
+  const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;const ga=(ls.goals||0)+(ls.assists||0);
+  const out=gk?(ls.cleanSheets!=null?pl(ls.cleanSheets,'clean sheet'):pl(ls.apps,'appearance')):ga?`${pl(ls.goals||0,'goal')} and ${pl(ls.assists||0,'assist')}`:`${pl(ls.apps,'appearance')}`;
+  return `${pos} who played ${ls.minutes.toLocaleString()} minutes in ${esc(ls.season)}, with ${out}.`;
+}
+function renderStars(){
+  const st=risingStars();if(!st.length)return '';
+  return `<section class="stars" aria-labelledby="rs">
+    <div class="shd"><div><h2 id="rs">Rising stars</h2><p class="mut">Players aged 21 or under whose market value jumped most in the latest update, with at least 900 minutes last season.</p></div>
+    <div class="sarrows"><button class="x" data-slide="-1" aria-label="Previous">‹</button><button class="x" data-slide="1" aria-label="Next">›</button></div></div>
+    <div class="track" id="track" tabindex="0" aria-label="Rising stars, scroll sideways">${st.map((x,i)=>{const p=x.p,c=clubById[p.clubId];return `<article class="star" aria-label="${esc(p.name)}">
+      <div class="stop">${avatar(p,'div','width:64px;height:64px;font-size:18px')}<div style="min-width:0"><span class="rank tn">#${i+1}</span><b class="snm">${esc(p.name)}</b><span class="note">${p.age} · ${c?crest(c,'s'):''} ${esc(p.club)}</span></div></div>
+      <p class="sline">${starLine(x)}</p>
+      <div class="rise"><span class="up tn">▲ ${money(x.rise)}</span><span class="note">${money(x.a.value)} → ${money(x.b.value)} since ${esc(MON(x.a.date))}</span></div>
+      <div class="sact"><button class="tbtn" data-solo="${esc(p.id)}">Best clubs for him</button>${hlLink(p)}</div>
+    </article>`}).join('')}</div>
+  </section>`;
+}
 const avatar=(p,tag='div',style='')=>`<${tag} class="av"${style?` style="${style}"`:''} aria-hidden="true">${esc(initials(p.name))}${IMG(p.imageUrl,'pi')}</${tag}>`;
 const pinIcon=on=>`<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 const styleTags=c=>c.style?Object.entries(c.style).filter(([,v])=>v>=.6).sort((a,b)=>b[1]-a[1]).map(([k])=>STYLE_TAG[k]):[];
@@ -480,9 +533,10 @@ function renderHome(){
         <ul class="results" id="heroRes" role="listbox" hidden></ul>
       </div>
     </section>
+    ${renderStars()}
     <section aria-labelledby="pop">
       <h2 id="pop" style="margin-bottom:12px">Clubs by league</h2>
-      <div class="tabs" role="group" aria-label="League">${meta.leagues.map(t=>`<button data-tab="${esc(t)}" aria-pressed="${t===S.tab}">${esc(t)}</button>`).join('')}</div>
+      <div class="tabs" role="group" aria-label="League">${meta.leagues.map(t=>`<button data-tab="${esc(t)}" aria-pressed="${t===S.tab}">${lgLogo(t)}${esc(t)}</button>`).join('')}</div>
       <div class="tiles">${list.map(c=>{const [p,n]=topNeed(c),nd=needOf(n);return `<button class="tile" data-club="${esc(c.id)}">${crest(c,'m')}<span style="flex:1"><b>${esc(c.name)}</b><span class="sub">${money(c.transferBudget)} budget · squad ${money(c.squadValue)}</span><span class="need">Top need: ${esc(POS_NAME[p])} ${badge(nd)}</span></span></button>`}).join('')}</div>
     </section>
     <section class="strip" aria-labelledby="hw">
@@ -515,7 +569,7 @@ function renderClub(){
   app.innerHTML=`
   <section class="chead" aria-label="Club">
     ${crest(c,'l')}
-    <div class="who"><div class="over">${esc(c.league)} · ${esc(c.country)}</div><h1>${esc(c.name)}</h1><div class="note">${c.manager?`Manager ${esc(c.manager)} · `:''}${c.squadSize} players · average age ${esc(c.averageAge)}</div></div>
+    <div class="who"><div class="over lgo">${lgLogo(c.league,16)}${esc(c.league)} · ${esc(c.country)}</div><h1>${esc(c.name)}</h1><div class="note">${c.manager?`Manager ${esc(c.manager)} · `:''}${c.squadSize} players · average age ${esc(c.averageAge)}</div></div>
     <div class="pills">
       <div class="pill" title="${esc(c.budgetSource)}"><div>Budget${/estimated/.test(c.budgetSource)?' (est.)':''}</div><div class="tn">${money(c.transferBudget)}</div></div>
       <div class="pill"><div>Squad value</div><div class="tn">${money(c.squadValue)}</div></div>
@@ -579,6 +633,7 @@ function card(r,i){
     <div class="c2">${segbar(r)}</div>
     <div class="c3"><span class="chips">${chipsFor(r)}</span>
       <span class="acts">
+        ${hlLink(p)}
         <button class="tbtn" data-pin="${esc(p.id)}" aria-pressed="${pin}" aria-label="${pin?'Unpin':'Pin'} ${esc(p.name)}">${pinIcon(pin)}${pin?'Pinned':'Pin'}</button>
         <label class="cmpl${on?' on':''}${full?' dis':''}" title="${full?'You can compare up to 3 players':''}"><input type="checkbox" data-cmp="${esc(p.id)}"${on?' checked':''}${full?' disabled':''}>Compare</label>
       </span>
@@ -663,6 +718,7 @@ function renderDrawer(){
     <div class="dact">
       <button class="btn pri" data-cmp-btn="${esc(p.id)}"${full?' disabled title="You can compare up to 3 players"':''}>${on?'Remove from compare':'Add to compare'}</button>
       <button class="btn" data-pin="${esc(p.id)}" aria-pressed="${pin}">${pinIcon(pin)}${pin?'Pinned':'Pin'}</button>
+      ${hlLink(p,'btn')}
       <button class="btn" data-act="share">Copy link</button>
     </div>
     <p class="note" id="shareMsg" aria-live="polite" style="margin:0"></p>
@@ -676,6 +732,7 @@ function renderSolo(){
     <div class="dtop"><span class="over">Player</span><button class="x" data-act="close" aria-label="Close">${X}</button></div>
     <div class="dh">${avatar(p,'div','width:64px;height:64px;font-size:20px')}<div><div class="nm" id="sn">${esc(p.name)}</div><div class="note">${esc(POS_NAME[p.position])} · ${p.age??'?'} · ${esc(p.nationality||'')} · ${esc(p.club)}</div></div></div>
     <div><div class="over" style="margin-bottom:8px">Best clubs for him</div>${rs.length?clubList(rs,p.id):'<p class="note">Not enough data to score him.</p>'}<p class="note">Pick a club to see his full fit breakdown there.</p></div>
+    <div class="dact">${hlLink(p,'btn')}</div>
     <div>${statsGrid(p)}</div>
   </aside>`;
 }
@@ -733,8 +790,12 @@ function renderTray(){
     ${S.cmp.length?`<button class="btn" data-act="clearcmp" style="border:0;color:var(--muted)">Clear</button><button class="btn pri" data-act="compare"${S.cmp.length<2?' disabled':''}>Compare ${S.cmp.length} player${S.cmp.length>1?'s':''}</button>`:''}
   </div>`;
 }
+let starsPause=0;
+setInterval(()=>{const tr=document.getElementById('track');if(!tr||RM.matches||document.hidden||layer.innerHTML||Date.now()<starsPause||tr.matches(':hover,:focus-within'))return;
+  const card=tr.querySelector('.star');if(!card)return;const step=card.offsetWidth+16;
+  if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)tr.scrollTo({left:0,behavior:'smooth'});else tr.scrollBy({left:step,behavior:'smooth'})},5000);
 let QUIET=false;const RM=matchMedia('(prefers-reduced-motion: reduce)');
-function enter(el){if(!el||RM.matches)return;['.tiles>.tile','.list>.card','.needs>.need','.pitch>.dot','.method>.mrow','.drawer>*','.sgrid>div'].forEach(sel=>{let i=0;el.querySelectorAll(sel).forEach(n=>n.style.setProperty('--i',Math.min(i++,12)))});
+function enter(el){if(!el||RM.matches)return;['.track>.star','.tiles>.tile','.list>.card','.needs>.need','.pitch>.dot','.method>.mrow','.drawer>*','.sgrid>div'].forEach(sel=>{let i=0;el.querySelectorAll(sel).forEach(n=>n.style.setProperty('--i',Math.min(i++,12)))});
   el.removeAttribute('data-enter');void el.offsetWidth;el.setAttribute('data-enter','');clearTimeout(el._t);el._t=setTimeout(()=>el.removeAttribute('data-enter'),2400)}
 const enterList=()=>enter($('.list',app));
 function render(){
@@ -760,6 +821,8 @@ function refresh(){if(S.view==='club')renderClub();renderLayer();renderTray()}
 document.addEventListener('click',e=>{
   const t=e.target;
   const club=t.closest('[data-club]');if(club&&club.tagName==='BUTTON'){go(club.dataset.club);return}
+  const sl=t.closest('[data-slide]');if(sl){const tr=$('#track');tr&&tr.scrollBy({left:+sl.dataset.slide*(tr.querySelector('.star').offsetWidth+16),behavior:RM.matches?'auto':'smooth'});starsPause=Date.now()+15000;return}
+  const so=t.closest('[data-solo]');if(so){lastFocus=so;go('player-'+so.dataset.solo);return}
   const tab=t.closest('[data-tab]');if(tab){S.tab=tab.dataset.tab;renderHome();enter($('.tiles',app));return}
   const grp=t.closest('[data-grp]');if(grp){S.f.grp=grp.dataset.grp;S.f.pos=null;S.shown=SHOW;renderClub();enterList();return}
   const pos=t.closest('[data-pos]');if(pos){const p=pos.dataset.pos;S.f.pos=S.f.pos===p?null:p;S.shown=SHOW;renderClub();enterList();const n=$(`[data-pos="${p}"]`,app);n&&n.focus();return}
