@@ -297,6 +297,10 @@ body.notray{padding-bottom:24px}body.notray .tray{display:none}
 .dsec{border-top:1px solid var(--border);padding-top:10px}.dsec summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:36px}.dsec summary::-webkit-details-marker{display:none}.dsec summary::after{content:"+";font-size:18px;color:var(--muted)}.dsec[open] summary::after{content:"−"}.dsec>*:not(summary){margin-top:8px}
 .sgrid{gap:6px}.sgrid div{padding:8px 10px}.sgrid b{font-size:17px}.sgrid span{font-size:11px;line-height:15px}
 @media(max-width:639px){.drawer{padding:18px!important;gap:20px!important}.drawer::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--border);margin:-6px auto 0;flex:none}.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.dh .nm{font-size:20px;line-height:26px}}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:12px}.swc{border:1px solid var(--border);border-radius:12px;padding:12px 14px}.swc ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.swc li{display:flex;flex-direction:column;font-size:13px;line-height:18px}.swc li b{font-weight:600;display:flex;align-items:center;gap:6px}.swc li span{color:var(--muted)}
+.swc.good li b::before{content:"+";font-weight:700;color:var(--accent)}.swc.bad li b::before{content:"−";font-weight:700;color:var(--muted)}
+.swc .note{margin:8px 0 0}
+@media(max-width:400px){.sw{grid-template-columns:1fr}}
 /* motion */
 @media(prefers-reduced-motion:no-preference){
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}@keyframes halo{0%,100%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 12%,transparent)}50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--accent) 4%,transparent)}}
@@ -748,6 +752,42 @@ function spark(h){
   const d=pts.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(x.value).toFixed(1)}`).join(' ');
   return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Market value from ${money(pts[0].value)} in ${year(pts[0].date)} to ${money(pts[pts.length-1].value)} in ${year(pts[pts.length-1].date)}"><path class="sa" d="${d} L${X(pts.length-1).toFixed(1)} ${H} L${X(0)} ${H} Z"/><path class="sl" pathLength="1" d="${d}"/>${pts.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.value).toFixed(1)}" r="${i===pts.length-1?3.5:2}"><title>${esc(fullDate(x.date))}: ${money(x.value)}</title></circle>`).join('')}</svg><div class="sxl"><span>${year(pts[0].date)}</span><span>${year(pts[pts.length-1].date)}</span></div>`;
 }
+/* ---------- strengths and weaknesses: percentiles within the same position ---------- */
+const SWM=[
+ {k:'goals',name:'Goal threat',out:'GK',v:p=>{const l=p.lastSeason;return l&&l.minutes>=900?(l.goals||0)/l.minutes*90:null},fmt:v=>v.toFixed(2)+' goals per 90',weakName:'Rarely scores'},
+ {k:'assists',name:'Creating chances',out:'GK',v:p=>{const l=p.lastSeason;return l&&l.minutes>=900?(l.assists||0)/l.minutes*90:null},fmt:v=>v.toFixed(2)+' assists per 90',weakName:'Rarely creates chances'},
+ {k:'starts',name:'Regular starter',v:p=>p.lastSeason&&p.lastSeason.leagueMinutesShare!=null?p.lastSeason.leagueMinutesShare:null,fmt:v=>Math.round(v*100)+'% of league minutes',weakName:'Not a regular starter'},
+ {k:'load',name:'Heavy workload',v:p=>p.lastSeason?p.lastSeason.minutes||0:null,fmt:v=>v.toLocaleString()+' minutes last season',weakName:'Played little last season'},
+ {k:'rating',name:'Overall quality',v:p=>p.rating,fmt:v=>'rated '+Math.round(v),weakName:'Lower quality than most'},
+ {k:'disc',name:'Discipline',out:'GK',low:true,v:p=>{const l=p.lastSeason;return l&&l.minutes>=900&&l.yellowCards!=null?((l.yellowCards||0)+3*(l.redCards||0))/l.minutes*90:null},fmt:v=>(v*38).toFixed(1)+' cards per 38 full games',weakName:'Picks up a lot of cards'},
+ {k:'cs',name:'Clean sheets',only:'GK',v:p=>{const l=p.lastSeason;return l&&l.apps>=10&&l.cleanSheets!=null?l.cleanSheets/l.apps:null},fmt:v=>Math.round(v*100)+'% of games',weakName:'Few clean sheets'},
+ {k:'height',name:'Aerial presence',only:['GK','CB','ST'],v:p=>p.heightCm||null,fmt:v=>v+' cm',weakName:'Short for the position'},
+ {k:'caps',name:'International experience',noWeak:true,v:p=>p.internationalCaps??null,fmt:v=>v+' caps'}];
+let SWD=null;
+function swDist(){if(SWD||!PLAYERS_OK)return SWD;SWD={};
+  for(const p of players){for(const m of SWM){const v=m.v(p);if(v==null)continue;((SWD[p.position]=SWD[p.position]||{})[m.k]=SWD[p.position][m.k]||[]).push(v)}}
+  for(const pos in SWD)for(const k in SWD[pos])SWD[pos][k].sort((a,b)=>a-b);return SWD}
+function swOf(p){
+  const d=swDist();if(!d||!d[p.position])return null;const S2=[],Wk=[],plural=lc(POS_NAME[p.position])+'s';
+  for(const m of SWM){
+    if(m.out===p.position)continue;if(m.only&&![].concat(m.only).includes(p.position))continue;
+    const v=m.v(p),arr=d[p.position][m.k];if(v==null||!arr||arr.length<20)continue;
+    let lo=0,hi=arr.length;while(lo<hi){const mid=(lo+hi)>>1;if(arr[mid]<v)lo=mid+1;else hi=mid}
+    let below=lo,le=lo;while(le<arr.length&&arr[le]===v)le++;let pct=(below+(le-below)/2)/arr.length;if(m.low)pct=1-pct;
+    if(pct>=0.8)S2.push({t:m.name,d:`${m.fmt(v)}, top ${Math.max(1,Math.round((1-pct)*100))}% of ${plural}`,x:pct});
+    else if(pct<=0.2&&!m.noWeak)Wk.push({t:m.weakName||('Little '+lc(m.name)),d:`${m.fmt(v)}, bottom ${Math.max(1,Math.round(pct*100))}% of ${plural}`,x:1-pct});
+  }
+  if(p.preferredFoot==='both')S2.push({t:'Two-footed',d:'comfortable on either foot',x:0.79});
+  if((p.secondaryPositions||[]).length>=2)S2.push({t:'Versatile',d:'also plays '+p.secondaryPositions.map(x=>lc(POS_NAME[x]||x)).join(', '),x:0.78});
+  const age=p.age;if(age!=null&&age<=21)S2.push({t:'Room to grow',d:`only ${age}, so his best years are ahead`,x:0.77});
+  if(age!=null&&age>=31)Wk.push({t:'Age',d:`${age}, so little resale value and a shorter peak`,x:0.77});
+  const by=(a,b)=>b.x-a.x;return {s:S2.sort(by).slice(0,4),w:Wk.sort(by).slice(0,4)};
+}
+function swBlock(p){
+  const r=swOf(p);if(!r)return '';
+  const li=(xs,none)=>xs.length?`<ul>${xs.map(x=>`<li><b>${esc(x.t)}</b><span>${esc(x.d)}</span></li>`).join('')}</ul>`:`<p class="note">${none}</p>`;
+  return `<div class="sw"><div class="swc good"><div class="over">Strengths</div>${li(r.s,'Nothing stands out against other '+lc(POS_NAME[p.position])+'s.')}</div><div class="swc bad"><div class="over">Weaknesses</div>${li(r.w,'No clear weakness in the data.')}</div></div>`;
+}
 function statsGrid(p){
   const ls=p.lastSeason||{},gk=p.position==='GK',mpg=ls.apps?Math.round(ls.minutes/ls.apps):null;
   const cells=[['Appearances',ls.apps],['Minutes',ls.minutes!=null?ls.minutes.toLocaleString():null],['League minutes',ls.leagueMinutesShare!=null?Math.round(ls.leagueMinutesShare*100)+'%':null],
@@ -799,6 +839,7 @@ function renderDrawer(){
     <div class="dtop"><span class="over">Fit for ${esc(c.name)}</span><button class="x" data-act="close" aria-label="Close">${X}</button></div>
     <div class="dh">${avatar(p,'div','width:56px;height:56px')}<div style="flex:1;min-width:0"><div class="nm" id="dn">${esc(p.name)}</div><div class="note">${esc(r.fitPositionName)} · ${r.age??'?'} · ${esc(p.nationality||'')} · ${esc(p.club)}</div></div><div class="dring">${ring(r,72)}<span>${esc(r.label)}</span></div></div>
     <p style="margin:0;font-size:14px;line-height:21px">${esc(verdict)}</p>
+    ${swBlock(p)}
     <div class="parts">${PART.map(x=>{const v=r.breakdown[x.k]||0;return `<div class="part"><div class="t"><b>${esc(x.name)} <span class="mut" style="font-weight:400">· ${x.w}%</span></b><span class="tn mut">${Math.round(v)} / 100</span></div><div class="b"><i style="width:${v}%;background:${x.color}"></i></div><p>${esc(evidence(c,r,x.k))}</p></div>`}).join('')}
       ${r.capped?`<p class="note" style="margin:0">Score capped at ${Math.round(r.score)} (it would be ${Math.round(r.uncappedScore)}) because ${r.capped==='noNeed'?'the club has no need at this position':r.capped==='overBudget'?'the fee is far beyond the budget':'he joined his club in the last year'}.</p>`:''}</div>
     <div>${statsGrid(p)}</div>
@@ -820,6 +861,7 @@ function renderSolo(){
   <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="sn">
     <div class="dtop"><span class="over">Player</span><button class="x" data-act="close" aria-label="Close">${X}</button></div>
     <div class="dh">${avatar(p,'div','width:64px;height:64px;font-size:20px')}<div><div class="nm" id="sn">${esc(p.name)}</div><div class="note">${esc(POS_NAME[p.position])} · ${p.age??'?'} · ${esc(p.nationality||'')} · ${esc(p.club)}</div></div></div>
+    ${swBlock(p)}
     <div><div class="over" style="margin-bottom:8px">Best clubs for him</div>${rs.length?clubList(rs,p.id):'<p class="note">Not enough data to score him.</p>'}<p class="note">Pick a club to see his full fit breakdown there.</p></div>
     <div class="dact"><button class="btn pri" data-cmp-btn="${esc(p.id)}"${S.cmp.length>=3&&!S.cmp.includes(p.id)?' disabled':''}>${S.cmp.includes(p.id)?'Remove from compare':'Add to compare'}</button><button class="btn" data-pin="${esc(p.id)}" aria-pressed="${S.pins.has(p.id)}">${pinIcon(S.pins.has(p.id))}<span class="bl">${S.pins.has(p.id)?'Pinned':'Pin'}</span></button>${hlLink(p,'btn')}</div>
     <div>${statsGrid(p)}</div>
@@ -853,6 +895,8 @@ function renderCompare(){
         ${sec('Player')}
         ${row('Age',ps.map(p=>p.age??null),v=>v)}
         ${row('Rating',ps.map(p=>p.rating!=null?Math.round(p.rating):null),v=>v,'hi')}
+        <tr><th scope="row">Strengths</th>${ps.map(p=>{const r=swOf(p);return `<td class="fl">${r&&r.s.length?r.s.map(x=>`<span class="chip">${esc(x.t)}</span>`).join(' '):'<span class="mut">–</span>'}</td>`}).join('')}</tr>
+        <tr><th scope="row">Weaknesses</th>${ps.map(p=>{const r=swOf(p);return `<td class="fl">${r&&r.w.length?r.w.map(x=>`<span class="chip risk">${esc(x.t)}</span>`).join(' '):'<span class="mut">–</span>'}</td>`}).join('')}</tr>
         <tr><th scope="row">Flags</th>${ps.map((p,i)=>`<td class="fl">${flags(p,rs[i])}</td>`).join('')}</tr>
         ${sec(esc(meta.statsSeason)+' season')}
         ${row('Minutes',ps.map(p=>ls(p).minutes??null),v=>v.toLocaleString(),'hi')}
